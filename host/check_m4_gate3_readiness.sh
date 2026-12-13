@@ -173,14 +173,26 @@ matrix_check() {
         --matrix "$MATRIX" --policy "$POLICY" --design "$FROZEN" "$@"
 }
 
-if matrix_check; then
+# The matrix check needs the ESP-IDF eFuse table. Hosted CI does not install
+# ESP-IDF, so a missing table is reported as SKIP, not PASS and not FAIL. The
+# local maintainer run has the table and must pass. Exit code 3 is the checker's
+# explicit BLOCKED result.
+matrix_check
+rc=$?
+if [ "$rc" -eq 0 ]; then
     pass "the eFuse change matrix and failure policy are complete"
+elif [ "$rc" -eq 3 ]; then
+    printf 'SKIP  the eFuse change matrix needs the ESP-IDF eFuse table; hosted CI does not install ESP-IDF\n'
 else
     bad "the eFuse change matrix and failure policy are complete"
 fi
 
-if matrix_check --selftest; then
+matrix_check --selftest
+rc=$?
+if [ "$rc" -eq 0 ]; then
     pass "the matrix checker rejects tampered inputs"
+elif [ "$rc" -eq 3 ]; then
+    printf 'SKIP  the matrix selftest needs the ESP-IDF eFuse table; hosted CI does not install ESP-IDF\n'
 else
     bad "the matrix checker rejects tampered inputs"
 fi
