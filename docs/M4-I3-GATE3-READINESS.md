@@ -33,8 +33,8 @@ operation still needs its own approval.
 Board A scope note, 2026-12-11: the expected-changes matrix is written for a
 blank factory board. Board A already has `KEY2` burned under Decision 2
 (purpose 8, `RD_DIS=4`) and is not a blank starting state. The Board A pre-3B
-state and ledger are in
-[`decision-3b-delta.json`](../logs/m4/gate3-readiness/dsign-qualification/decision-3b-delta.json).
+state and ledger are in the restricted Decision 3B delta record (not
+published).
 The matrix's `preflight` and `s2-droot` rows must not be used as the Board A
 pre-3B check. A fresh read-only snapshot is still required.
 

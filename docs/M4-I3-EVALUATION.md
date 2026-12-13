@@ -9,8 +9,8 @@ procedure remains the normative test list.
 Authority: design revision 2 in [`M4-PROVISIONING.md`](M4-PROVISIONING.md),
 [`M4-I3-DEVICE-PACKAGES.md`](M4-I3-DEVICE-PACKAGES.md),
 [`M4-I3-DSIGN-SEQUENCE.md`](M4-I3-DSIGN-SEQUENCE.md) and
-[`SECURITY-THREAT-MODEL.md`](SECURITY-THREAT-MODEL.md). The model package stays
-revision 2. The tag `m4-design-baseline-v1` does not move.
+`docs/SECURITY-THREAT-MODEL.md` in `dhruvkotian/esp32s3-llm-runtime`. The model
+package stays revision 2. The tag `m4-design-baseline-v1` does not move.
 
 ## 1. Research scope
 
@@ -153,8 +153,9 @@ Gate 4A is currently missing from the procedure. It must cover:
 | HQ-4.14 | Residency and cost | Peak plaintext bytes, integrated byte-us, load time, inference throughput, RAM/PSRAM use and flash/SD overhead are recorded |
 
 HQ-4.14 must use the exposure counters in
-[`BOUNDED-TILE-EXECUTION.md`](BOUNDED-TILE-EXECUTION.md), not an estimate. The
-test also verifies that plaintext model data is never written to the SD card.
+`docs/BOUNDED-TILE-EXECUTION.md` in `dhruvkotian/esp32s3-llm-runtime`, not an
+estimate. The test also verifies that plaintext model data is never written to
+the SD card.
 
 Gate 4B covers HQ-4.1 to HQ-4.7 and HQ-4.9. Gate 4C covers HQ-4.8 and the
 terminal `KEY5` state. Gate 4C is terminal: it is not a routine reset or a

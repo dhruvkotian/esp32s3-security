@@ -21,7 +21,7 @@ Board A is not blank. Decision 2 already burned `KEY2` as a test `D_ROOT`
 (purpose 8, `HMAC_UP`; `BLOCK_KEY2` read and write disabled; `RD_DIS=4`) at
 2026-12-10T11:57:15Z. On Board A, step 2 is a read-only verification, steps 6
 and 7 treat `KEY2` as already protected (no-op), and the live pre-3B ledger is
-[`decision-3b-delta.json`](../logs/m4/gate3-readiness/dsign-qualification/decision-3b-delta.json).
+the restricted Decision 3B delta record (not published).
 Do not run the `KEY2` burn again.
 
 ## 1. The contradiction in the current design

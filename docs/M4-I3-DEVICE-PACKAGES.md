@@ -7,12 +7,12 @@ M4-I3 host milestones.
 
 The semantic authority stays
 [`M4-PROVISIONING.md`](M4-PROVISIONING.md). The model package stays
-[`MODEL-PACKAGE-FORMAT.md`](MODEL-PACKAGE-FORMAT.md) revision 2. This document
-adds no model-package revision, no on-device key, no eFuse field, no partition
-and no generation. It adds one station-side manufacturing authorisation key,
-`P_MFG`, whose digest is pinned in station policy and which never enters the
-device. Where the two documents meet, this one names the exact revision 2
-artifact and does not re-encode it.
+`docs/MODEL-PACKAGE-FORMAT.md` in `dhruvkotian/esp32s3-llm-runtime` revision 2.
+This document adds no model-package revision, no on-device key, no eFuse field,
+no partition and no generation. It adds one station-side manufacturing
+authorisation key, `P_MFG`, whose digest is pinned in station policy and which
+never enters the device. Where the two documents meet, this one names the exact
+revision 2 artifact and does not re-encode it.
 
 Two decisions refine the design:
 

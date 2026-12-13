@@ -4,8 +4,8 @@ Status: **CLASS A PREFLIGHT. NOT AN H6 RESULT. GATE 3 REMAINS BLOCKED.**
 
 This note defines the host model implemented by `tools/m4_h6_protection.py`
 and gated by `host/check_m4_h6_protection.sh`. The model validates a sanitised
-eFuse observation against the pilot matrix in
-[`M4-SECURE-BOOT-FE-PLAN.md`](M4-SECURE-BOOT-FE-PLAN.md) sections 4.1 and 4.2.
+eFuse observation against the pilot matrix in the restricted M4 Secure Boot FE
+plan (not published) sections 4.1 and 4.2.
 
 It does not read a board, burn an eFuse, enable flash encryption or boot an
 encrypted image. H6.1 to H6.9 remain hardware tests on Board C. HQ-3.3, HQ-3.5

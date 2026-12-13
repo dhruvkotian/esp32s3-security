@@ -20,7 +20,7 @@ Board A scope note, 2026-12-11: this matrix starts from a blank factory board.
 Board A is not blank. Decision 2 already burned `KEY2` as a test `D_ROOT`
 (purpose 8; `RD_DIS.BLOCK_KEY2=1`; `WR_DIS.BLOCK_KEY2=1`) at
 2026-12-10T11:57:15Z. The Board A starting state and the pre-3B delta are in
-[`decision-3b-delta.json`](../logs/m4/gate3-readiness/dsign-qualification/decision-3b-delta.json).
+the restricted Decision 3B delta record (not published).
 Do not use this matrix's `preflight` or `s2-droot` rows as the Board A pre-3B
 check.
 

@@ -54,9 +54,8 @@ The corrections below state what changed without repeating custody details.
 
 None. Phase 1 remains `READY FOR REVIEW (UNSIGNED)`. Decisions 3B, 3C and 3D
 remain unauthorised. The second physical backup was waived by operator
-direction on 2026-12-11 and is recorded in
-[`M4-BACKUP-WAIVER-2026-12-11.md`](M4-BACKUP-WAIVER-2026-12-11.md); it no
-longer blocks 3B. Gate 3 remains `NOT READY`.
+direction on 2026-12-11 and is recorded in the restricted operator waiver (not
+published); it no longer blocks 3B. Gate 3 remains `NOT READY`.
 
 ## 5. Source-review findings after the revision 2 review
 

@@ -81,6 +81,22 @@ The combined seven-test Gate 2 record is excluded. It is regenerated as one
 runtime record and one security record. Neither new record claims to be the old
 combined record.
 
+## Cross-repository references
+
+Imported documents cite M1 to M3 material by repository and path, not by a
+relative link, because the target lives in
+`dhruvkotian/esp32s3-llm-runtime`. This applies to
+`docs/SECURITY-THREAT-MODEL.md`, `docs/MODEL-PACKAGE-FORMAT.md`,
+`docs/CONFIDENTIAL-LOADER.md`, `docs/ENCRYPTED-MOE.md` and
+`docs/PERFORMANCE-ATTRIBUTION.md`.
+
+Revision 1 of `docs/M4-PROVISIONING.md` is byte-pinned by
+`host/check_m4_docs.sh`. It is reproduced without edits, so its reference list
+still names those five runtime documents as relative links. They resolve in the
+runtime repository. The pin keeps the frozen design record from drifting; the
+link form is a known split artifact recorded here rather than patched into a
+pinned document.
+
 ## Exclusions
 
 135 rows are excluded: 126 restricted and 9 generated. The excluded set covers:
