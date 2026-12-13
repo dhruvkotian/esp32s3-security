@@ -1,9 +1,9 @@
 # Provider contract
 
 `include/esp32s3_security_provider.h` is the canonical ABI between the runtime
-repository and this repository. The canonical copy lives in
-`dhruvkotian/esp32s3-llm-runtime`. This repository carries a pinned copy and
-implements it.
+repository and this repository. The canonical copy lives here, in
+`dhruvkotian/esp32s3-security`. The runtime M1 to M3 tree does not carry one.
+This repository implements the interface.
 
 The pinned digest is in `include/esp32s3_security_provider.sha256`. The ABI
 gate recomputes the digest, compiles the header standalone, compiles each
@@ -14,8 +14,8 @@ the behaviour tests.
 
 - `ESP32S3_SEC_PROVIDER_ABI_VERSION` is 1.
 - A change to a structure layout, an enum value, a function signature or the
-  meaning of a status code is an ABI change and requires a version increment in
-  both repositories.
+  meaning of a status code is an ABI change and requires a version increment
+  here plus a matching update in the runtime consumer.
 
 ## One implementation only
 

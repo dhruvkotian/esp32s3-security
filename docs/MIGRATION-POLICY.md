@@ -55,9 +55,10 @@ provenance instead.
 
 Runtime retains M1 to M3: the inference engine, kernels, KV cache, MoE, model
 loading, benchmarks, Arduino metadata and the runtime APIs. Runtime also owns
-the canonical provider header at `include/esp32s3_security_provider.h`, package
-authentication, model package verification, secure loader execution and model
-integrity.
+package authentication, model package verification, secure loader execution
+and model integrity. The canonical provider header lives in this repository at
+`include/esp32s3_security_provider.h`, because the header is the M4 integration
+boundary. The runtime tree does not carry a copy.
 
 Security owns M4 onward: trust, cryptographic identity, provisioning, hardware
 security, OTA security and lifecycle, plus H1 to H7 as M4 work packages.
@@ -74,8 +75,9 @@ authenticated provisioning-state writes under H2.
 
 The runtime owns HQ-2.4 and the secure loader. The security repository owns
 HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5, HQ-2.6 and HQ-2.7. Each repository has its own
-runner, record and CI entry point. No runner calls the other repository by
-relative path.
+runner, record and CI entry point. The runtime entry points are
+`host/check_secure_loader_evidence.sh` and `tools/secure_loader_runner.py`.
+No runner calls the other repository by relative path.
 
 The combined seven-test Gate 2 record is excluded. It is regenerated as one
 runtime record and one security record. Neither new record claims to be the old

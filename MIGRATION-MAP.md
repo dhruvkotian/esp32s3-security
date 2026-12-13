@@ -1,8 +1,9 @@
 # Migration map
 
-Status: local candidate. No repository was created, nothing was pushed, no
-branch was retired, neither source tree was modified and no hardware
-operation was performed.
+Status: published. The security repository is public. The runtime repository
+was split to M1 to M3 only: `master` was reset to a runtime-only commit, and
+the M4 snapshot and migration branches were retired. This map remains the
+provenance record for the import that produced this repository.
 
 This file records every imported path and every file authored for the
 migration. It is the provenance record for a clean squashed initial import.
@@ -21,7 +22,10 @@ The restricted history is not imported.
 | Design tag | `m4-design-baseline-v1`, object `d90036b`, commit `d98aaa5` |
 
 Both source worktrees share one Git object database. The blob hashes below
-are the audit anchor; the object database is not part of this repository.
+are the audit anchor; the object database is not part of this repository. The
+public snapshot and migration branches were retired from the runtime remote
+after this import. Their content is preserved here, and the retired refs were
+archived outside both repositories before deletion.
 
 ## Summary
 
@@ -169,7 +173,7 @@ are the audit anchor; the object database is not part of this repository.
 | 120 | `docs/M4-I3-DEVICE-PACKAGES.md` | `a168902a3cca5b7223196829785b9e161213bf8f` | `cf16c0fb06a2e3fc438dd2af74ec13c015168445f43adfd75b80d5fa37f5730c` | `docs/M4-I3-DEVICE-PACKAGES.md` | `173633c30f009374b106783ad38ff63c3f75e0706aff01437ad8825455ebe984` | security_migrated | published-on-origin-b41d505 | doc-link-fix | imported-edited |
 | 121 | `docs/M4-I3-DSIGN-SEQUENCE.md` | `20e2cb3461e451f85ff08fc7c99c1e1f7581aa29` | `5bf1cdc34dfdf889c24779fe704211267255b373c0af5696bce6e265a8ecde94` | `docs/M4-I3-DSIGN-SEQUENCE.md` | `3eed9e7f3b8bf034c0140bc69b3c572e8b2f99f08b09325b8612dc0d154c49ef` | security_migrated | published-on-origin-b41d505 | doc-link-fix | imported-edited |
 | 122 | `docs/M4-I3-EFUSE-CHANGE-MATRIX.md` | `ba923aa4eee8131de3ee5c5dd2d83e16025edcd6` | `8ca4c636fdf118c919770f61d1e5ef07b068c2ea8a389ef6012df8c7b245c6d4` | `docs/M4-I3-EFUSE-CHANGE-MATRIX.md` | `ed9e3c95d21d1c911a37a87ebf7b204a8e32a35ee42a225feedb57184f059ec5` | security_migrated | published-on-origin-b41d505 | doc-link-fix | imported-edited |
-| 123 | `docs/M4-I3-EVALUATION.md` | `c8a70a76f4f830a3eb0439ff564cb8b42d017911` | `2862d895ab13ca0f92ec04f9e748311cd0e52275b30fdb1f8018c4375551eaf4` | `docs/M4-I3-EVALUATION.md` | `c0a3a98f64fc3ba4feb9d30f56c8239d8d1004a56589cc814dc5828b5c155363` | security_migrated | published-on-origin-b41d505 | none+phase1-edit+doc-link-fix | imported-edited |
+| 123 | `docs/M4-I3-EVALUATION.md` | `c8a70a76f4f830a3eb0439ff564cb8b42d017911` | `2862d895ab13ca0f92ec04f9e748311cd0e52275b30fdb1f8018c4375551eaf4` | `docs/M4-I3-EVALUATION.md` | `540ac2cd944a3d7b9fb19463a61d4bf520377d4130eac0d82fd14f2d42bf9925` | security_migrated | published-on-origin-b41d505 | none+phase1-edit+doc-link-fix | imported-edited |
 | 124 | `docs/M4-I3-EXTERNAL-SD-OPTION.md` | `5b93328244cb7389a9a286a0a2475e7e417897a2` | `9e910a7632603d903b722700e7ce2def8c577d6189993d229b2c71069bfc0668` | `docs/M4-I3-EXTERNAL-SD-OPTION.md` | `d74a385fd02b823c71779e5be7cdaa808ac384e3f1437bcbceabd15c446c8cad` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
 | 125 | `docs/M4-I3-FAILURE-POLICY.md` | `0d824cc216c82d946363ac60ea1bff458a56f052` | `7c676ecee3acdb5dba09687271e678f726101dcda2a00321f1df16d0006a61da` | `docs/M4-I3-FAILURE-POLICY.md` | `7c676ecee3acdb5dba09687271e678f726101dcda2a00321f1df16d0006a61da` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 126 | `docs/M4-I3-GATE3-READINESS.md` | `612d309391dbe043d2e6ca71518de929c634869f` | `e1dfc76effe24dd1072737984b0fc06abc07c3a8b314704edd9e20c23d8b4def` | `docs/M4-I3-GATE3-READINESS.md` | `7ad284445e8a0eeff0ea34ded41a487a40fd80e20dc294bd85af38b89fba40f3` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit+doc-link-fix | imported-edited |
@@ -178,7 +182,7 @@ are the audit anchor; the object database is not part of this repository.
 | 129 | `docs/M4-I3-H3B-RUN-PACK.md` | `f6759cecb108a6b44d2d49d84deb5afc5e074bfb` | `0957b685c0b953dd9e8ecca3db76436d7004e0465b51a5e8ca83462369a7c810` | `docs/M4-I3-H3B-RUN-PACK.md` | `90f93334eb0d97a0be8caeb88cc2fa92645af06df41548580b622790f655019a` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
 | 130 | `docs/M4-I3-H4-H5-SOFTWARE-PLAN.md` | `e15f477e16f00ccf946a0120b4785fc1192b04ef` | `61ede6142537d796ba47e4f85593892137b9b729238565907f7b5244146d91bb` | `docs/M4-I3-H4-H5-SOFTWARE-PLAN.md` | `1667da8975f889485dcec05b15cd46d9a54d80457adb63286202a5a0dd1cd7de` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit | imported-edited |
 | 131 | `docs/M4-I3-H6-PROTECTION-MODEL.md` | `228a0ec70f5dcc0d6c90a227454d7a1a423e971a` | `cb4884eeaa50d8885f23e324e832a62fdd80781c8d0afefd634bf1545861146f` | `docs/M4-I3-H6-PROTECTION-MODEL.md` | `7a79413c432f338f300ccaecb0b36beaa83a62cd47f2ac4a8f090f6eaf43c51e` | security_migrated | published-on-origin-b41d505 | doc-link-fix | imported-edited |
-| 132 | `docs/M4-I3-HARDWARE-QUALIFICATION.md` | `fcaf72a11f36c082da89309bf4be078ef46377fe` | `71ba2b178380284b5cfe7e336c665dc60cdda1c4272f8c453fd4a242a7f86763` | `docs/M4-I3-HARDWARE-QUALIFICATION.md` | `e04dbdbb85857cb15317c6501ace813d356390e225b045f2cb76e4a922eefbed` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit | imported-edited |
+| 132 | `docs/M4-I3-HARDWARE-QUALIFICATION.md` | `fcaf72a11f36c082da89309bf4be078ef46377fe` | `71ba2b178380284b5cfe7e336c665dc60cdda1c4272f8c453fd4a242a7f86763` | `docs/M4-I3-HARDWARE-QUALIFICATION.md` | `c9653b29824511dd5948d68523e26a1166b2e45a8d2a7b0d710a1d3973ab8b77` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit | imported-edited |
 | 133 | `docs/M4-I3-HOST-GATES.md` | `95d9dee4f75712ab6272bcdf0b92d5a296cc3adf` | `18e8c5569ef0d63f82c4ab83fb2447877b5a22e5ce4ae62ded3ff85adcd94bcc` | `docs/M4-I3-HOST-GATES.md` | `18e8c5569ef0d63f82c4ab83fb2447877b5a22e5ce4ae62ded3ff85adcd94bcc` | security_migrated | local-branch-only-not-on-github | none | imported |
 | 134 | `docs/M4-I3-INTAKE-RECORD.md` | `5a07a7ec0cf1254ee0a449d2404d2ff91c1a247f` | `8f38de846b12b51e8e57227b001e53e02dea799af33990f4b69c017709efd8a2` | `docs/M4-I3-INTAKE-RECORD.md` | `aae88ee8404db7c023ca841719ad3631d49cc3039cd738b9515a91cf559e4921` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
 | 135 | `docs/M4-I3-OTA-COMPATIBILITY.md` | `a9264a682184c8a5391a76af266c42c74b39f142` | `3294b7c2e41c26805d217c470404819f75cb4c36ec6de378fdd28a3b517c6d9d` | `docs/M4-I3-OTA-COMPATIBILITY.md` | `3294b7c2e41c26805d217c470404819f75cb4c36ec6de378fdd28a3b517c6d9d` | security_migrated | published-on-origin-b41d505 | none | imported |
@@ -208,7 +212,7 @@ are the audit anchor; the object database is not part of this repository.
 | 159 | `host/check_m4_dsign_device.sh` | `7798946d8bbfbf023178ea9dc338a8c61136b980` | `f5d0541313523f099605abfb28cf8c6036b24b8c797797857182bb03d4f8109d` | `host/check_m4_dsign_device.sh` | `f5d0541313523f099605abfb28cf8c6036b24b8c797797857182bb03d4f8109d` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 160 | `host/check_m4_efuse_first_boot.sh` | `98cc6ca6dc5b1f40ae74618afe9a78148724cdbc` | `2b2ae427286d22b2c671072307cb69f1de12c51a8dbe98358ab81f4e7454125a` | `host/check_m4_efuse_first_boot.sh` | `2b2ae427286d22b2c671072307cb69f1de12c51a8dbe98358ab81f4e7454125a` | security_migrated | local-branch-only-not-on-github | none | imported |
 | 161 | `host/check_m4_factory.sh` | `5e049db9b8b71017f7668e4090c96f48146aa60b` | `fcb8b7617deab36afc0a4792f373ea12f83d044ac0c75ad8c7358c289c01c645` | `host/check_m4_factory.sh` | `818252d3c74844f7947be4ebc69adb9c65df1ad5ab530674783f6125258cc234` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
-| 162 | `host/check_m4_gate2.sh` | `57fc18e2cf2f4bfe1f5bd047633ccc89df5c9d73` | `c2fe0c20d5f2731c4cd4cb66775cb12df7b748bd3f08e69e089ec4d919e007e7` | `host/check_m4_gate2.sh` | `83d4bb156a97f12e79bd8c61ce340d6e37d36571d97d9d72ca1a21a8eb87f99e` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
+| 162 | `host/check_m4_gate2.sh` | `57fc18e2cf2f4bfe1f5bd047633ccc89df5c9d73` | `c2fe0c20d5f2731c4cd4cb66775cb12df7b748bd3f08e69e089ec4d919e007e7` | `host/check_m4_gate2.sh` | `ae757d9848d55f397e5aea33f3abe04cc6552f43886f772592f0d1f3689074eb` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
 | 163 | `host/check_m4_generation.sh` | `74560754098daf0343862472029c0fa12f192bbc` | `7958a4fd87faf7867868ee03469f66a373070ebcc917f907c2b46feb74e267a7` | `host/check_m4_generation.sh` | `f8aca44c5a4655b287df1931f5220593242138c54030631e0aca4c1822d928d5` | security_migrated | published-on-origin-b41d505 | none+phase1-edit | imported-edited |
 | 164 | `host/check_m4_h1_probes.sh` | `4260987495f82bec45d6a2d26de5e1bc6b105c5e` | `1b483c1142be215586cef6293f291c90818e20eb579456ccc7d4062b6237e27e` | `host/check_m4_h1_probes.sh` | `0f85ee1cb98049ee08aed4da4ed68321aa106dcbc14bb4cb5094eadf0a9d6eff` | security_migrated | published-on-origin-b41d505 | none+phase1-edit | imported-edited |
 | 165 | `host/check_m4_h3_evidence.sh` | `c8a48051d97b1fb45d6512e27d10d50668a1b826` | `ca546da2906a00191a467a817cff76070c38211c8d78f6ddba5f05a9b77520f3` | `host/check_m4_h3_evidence.sh` | `7974d609ba52e64bf4a4269ef63e3e4bc2bc9e05b889d9f08a2ae3c17eaf1e91` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
@@ -330,7 +334,7 @@ are the audit anchor; the object database is not part of this repository.
 | 281 | `tools/m4_dsign_device_check.py` | `d31119b202c9b0fce2ea25619cccf4d3a78d0a23` | `6fb2b277f371c29a012f00ad996a99bbbec5d97a34313ed5ea95fa5f4727f724` | `tools/m4_dsign_device_check.py` | `6fb2b277f371c29a012f00ad996a99bbbec5d97a34313ed5ea95fa5f4727f724` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 282 | `tools/m4_efuse_first_boot.py` | `f37fa2abeca9ae9c33b148ceed9558400567f607` | `015478dd6c2ed8456b3977f566444874864ff45c1b33fc5f87ba9972a9f5f88e` | `tools/m4_efuse_first_boot.py` | `0ee9d8894f18cba251f84f8fd5a06220a78356786158466160492080d0684f62` | security_migrated | local-branch-only-not-on-github | none+phase1-edit | imported-edited |
 | 283 | `tools/m4_factory.py` | `c5c6482aa4a2822496ee6b8d7a2576eddc7d04a2` | `167f9c57a8de8bfd1caef1e101cc67f87ece10967ac1fedc6b61f8c4ef0b6da5` | `tools/m4_factory.py` | `6aebe714614be9a5a62604a75ad54c313ddd2a9d37f20c1e9c1b1c877b870a5b` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
-| 284 | `tools/m4_gate2_runner.py` | `7939199838cff34d9462468b85340b871e6c4428` | `fc0d3ee27443b985602a12230dd539b6d4cb0180ae5126e23c88bd5510817a9f` | `tools/m4_gate2_runner.py` | `88d4b66816272a2ba4ca3fe134a90e9c020f20b9256ff508190c4eac651ef07c` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit | imported-edited |
+| 284 | `tools/m4_gate2_runner.py` | `7939199838cff34d9462468b85340b871e6c4428` | `fc0d3ee27443b985602a12230dd539b6d4cb0180ae5126e23c88bd5510817a9f` | `tools/m4_gate2_runner.py` | `e9de1f28246c1af8f22178154ca6cca38cc063abd2ca24dbf8d1c94b8d66d3e8` | security_migrated | published-on-origin-b41d505 | redact_identifiers+phase1-edit | imported-edited |
 | 285 | `tools/m4_gate3_matrix.py` | `6ed5b719edb6c0baab4555352d425f750206c1cf` | `041504be8f30e6b86f59d67b928891c8e7ce833fcfe2942d4ff7e4143eef909b` | `tools/m4_gate3_matrix.py` | `5c5a9d7491763c5858939cdde13de608479c0e4d4c189ce65a58bbf0e2d98fb4` | security_migrated | published-on-origin-b41d505 | none+phase1-edit | imported-edited |
 | 286 | `tools/m4_h1_hmac_verify.py` | `e6c378c1f6bcc79353c37be4e9d4f0cddf4224fa` | `b458ad7308bf59952058713bd37b48c83e0403951d4324c24561a740a988a1d2` | `tools/m4_h1_hmac_verify.py` | `8fd6f715371eef93c102e766a8ee767294602d62e108ceb9bd673665726a9979` | security_migrated | published-on-origin-b41d505 | redact_identifiers | imported |
 | 287 | `tools/m4_h3_evidence_check.py` | `b5349269bc9f7e7416cdb2dd7581c00be3532cdd` | `220a3e9e5f6374ea739462c1bb4971780a40c6e00ad2bef23256ce3180bc1fb8` | `tools/m4_h3_evidence_check.py` | `53c3967eddbee7bb8b9d3b61b106e710e7332373b88b87a478329ba826b5e473` | security_migrated | published-on-origin-b41d505 | none+phase1-edit | imported-edited |
@@ -401,18 +405,18 @@ The remaining review items are excluded, not imported:
 | # | Destination path | SHA-256 | Purpose |
 | ---: | --- | --- | --- |
 | 1 | `LICENSE` | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` | GPL-3.0-only licence text |
-| 2 | `README.md` | `b3c847e64c37caf037197affc21964effc469fa714f8b4e8e2c578609fe1aa57` | repository overview, scope, gates and status |
+| 2 | `README.md` | `c092dd3040d679ff05dd6adac442939c110c25f2b9807def0c9e4197e42afb51` | repository overview, scope, gates and status |
 | 3 | `THIRD_PARTY_NOTICES.md` | `48bc0ac8a584801868e43f2a961fb546c43b6af688dbdd70fc6015b216fa4b20` | third-party notices and build-time dependencies |
-| 4 | `docs/MIGRATION-POLICY.md` | `babb56e56e9f8a3a758844bf55cfacb74a9619d359ef8603af91dc8cd416110d` | import, exclusion, redaction and exposure policy |
-| 5 | `docs/PROVIDER-CONTRACT.md` | `4dc312057d7e58897af836b1ca77202ed7ecf56198dfb208f9e7b580b3ba5609` | provider ABI, ownership and model_key lifetime contract |
+| 4 | `docs/MIGRATION-POLICY.md` | `76201c0c67285daf4c0c05154970c51b85645b261083263ceea4a7e65baeda38` | import, exclusion, redaction and exposure policy |
+| 5 | `docs/PROVIDER-CONTRACT.md` | `bef9b21f9400633b50157d507eabfd8e9b86c5a5240c178dedd8a41fe452622e` | provider ABI, ownership and model_key lifetime contract |
 | 6 | `docs/SHA256-VENDOR.md` | `0a286a25808cc944c76d0698f60be6be20552321819a47f53cca04ea094a6f21` | SHA-256 vendor provenance and verification |
 | 7 | `host/check_provider_abi.sh` | `de2309df274a5d980d3db88b0118bd9462c8d664ab7d02e7ec71fc12d21b46f2` | provider ABI, selector and duplicate-symbol gate |
 | 8 | `host/check_security_gate2.sh` | `cc05c3008e44258567c9ed297ed593e361030ae025f7a1135729fbc449465050` | security half of Gate 2 |
 | 9 | `host/check_sha256_vendor.sh` | `8b061fa915c4a3cb8df35775fc144fa2b98b6ece1963e5e81025e7da1c55bcc5` | SHA-256 vendor provenance, vectors and differential gate |
 | 10 | `host/compat/rt_sec_format.c` | `88d0870ba3dbd2498a9fee38e2148a1f65c6472caf63964382fe0f32b9ab58a2` | host-only compatibility shim implementation |
 | 11 | `host/compat/secure/rt_sec_format.h` | `1c6391d546712da3b82d81645467963aa1b5c8457a21f2be0fe08f2881366fd3` | host-only compatibility shim for migrated probe SHA-256 calls |
-| 12 | `include/esp32s3_security_provider.h` | `eb690672decd71501803142c0d9a98f06c26a64f8d485389f104f48208b7dc38` | pinned copy of the canonical provider header |
-| 13 | `include/esp32s3_security_provider.sha256` | `9ceff013a927ff2b042cfadedd5f0e8d1e7f7448aaee037035c472d04effcdb2` | pinned provider header digest |
+| 12 | `include/esp32s3_security_provider.h` | `eb690672decd71501803142c0d9a98f06c26a64f8d485389f104f48208b7dc38` | canonical provider header, moved from the runtime repository |
+| 13 | `include/esp32s3_security_provider.sha256` | `9ceff013a927ff2b042cfadedd5f0e8d1e7f7448aaee037035c472d04effcdb2` | provider header digest |
 | 14 | `logs/m4/gate3-readiness/boards/02-00-00-00-00-0a/efuse-summary.txt` | `3890e07b7298234a3fddfb165064640fcdd7b12bdbc28c5a1b46b7e2bd9cb2a6` | synthetic eFuse summary for board A |
 | 15 | `logs/m4/gate3-readiness/boards/02-00-00-00-00-0a/flash-id.txt` | `6ec34da56b2c67a8b5a99b6360802d8254af5c0643818bbda2c07576d37e41b1` | synthetic flash identity for board A |
 | 16 | `logs/m4/gate3-readiness/boards/02-00-00-00-00-0b/efuse-summary.txt` | `c1a3e2ad6d3161fef9dcb79aa2bc90bcd3ad0566dfa8a943b779a7e7178f34ee` | synthetic eFuse summary for board B |

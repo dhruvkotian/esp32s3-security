@@ -13,9 +13,9 @@
 #
 # This entry point therefore runs the security profile only. The full
 # seven-test record and the HQ-2.4 ordering evidence are validated in the
-# runtime repository by `host/check_runtime_gate2.sh`. The two record sets are
-# never combined here, because a combined run would need both trees at once and
-# the repositories must stay independently buildable.
+# runtime repository by `host/check_secure_loader_evidence.sh`. The two record
+# sets are never combined here, because a combined run would need both trees at
+# once and the repositories must stay independently buildable.
 #
 # This gate is host-only. It must not open a serial device or touch an eFuse.
 #

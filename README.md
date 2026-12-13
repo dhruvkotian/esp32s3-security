@@ -46,9 +46,11 @@ Runtime owned, consumed through the provider interface:
 
 ## Provider interface
 
-`include/esp32s3_security_provider.h` is a pinned copy of the canonical header.
-The canonical header lives in the runtime repository. This repository
-implements the interface and carries an ABI test and a pinned digest:
+`include/esp32s3_security_provider.h` is the canonical provider ABI header.
+It lives here now that the split assigns M4 integration to this repository.
+The runtime M1 to M3 tree does not carry a copy, and a combined build consumes
+this header from here. This repository implements the interface and carries an
+ABI test and a pinned digest:
 
 - `include/esp32s3_security_provider.sha256`
 - `src/provider/`
