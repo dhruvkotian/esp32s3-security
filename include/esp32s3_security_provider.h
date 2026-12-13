@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // ESP32-S3 device security provider interface.
 //
-// This header is the canonical ABI between the runtime repository and the
-// security repository. The runtime owns this header. The security repository
-// carries a pinned copy and implements the interface.
+// This header is the canonical ABI between the security library and an
+// application consumer. This repository owns the header and implements the
+// interface. The pinned digest records the exact bytes a consumer can verify.
 //
 // One and only one provider implementation may be linked into a program: the
 // real provider or the stub provider. Linking both is a duplicate symbol error

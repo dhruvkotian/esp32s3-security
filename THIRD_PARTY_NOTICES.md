@@ -13,7 +13,7 @@ written inside the same project.
   and `host/port_fakes/sha256.h`.
 - Licence: GPL-3.0-only, with the SPDX header retained.
 - Purpose: host test oracle for SHA-256, HMAC-SHA256 and the differential
-  regression against the pinned runtime implementation. It is test support,
+  regression against a pinned reference implementation. It is test support,
   not a product cryptography provider.
 - Digests: `third_party/sha256/SHA256SUMS`.
 - Provenance, purpose and the NIST and RFC 4231 vectors:
@@ -21,8 +21,7 @@ written inside the same project.
   and `docs/SHA256-VENDOR.md`.
 
 This is first-party code that is kept in a vendored location so the security
-repository builds without a relative include into the runtime tree. The runtime
-keeps its own copy.
+repository builds without a relative include into an external tree.
 
 ## Build-time dependencies, not redistributed
 
@@ -60,5 +59,5 @@ The files under `logs/` are evidence and fixture records produced by this
 project. They include public test keys and signed qualification images. They
 contain no production private key, no key ceremony transcript and no
 unredacted board identifier. Public keys and signed images are published only
-when they were already public before the migration; see `MIGRATION-MAP.md` for
-the per-path classification and prior-publication flag.
+where they are test material or were already public. Each record names its
+scope in its own directory.

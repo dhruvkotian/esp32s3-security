@@ -5,7 +5,7 @@
 The record must contain exactly the six security-owned tests, every verdict
 must be PASS, every log and artifact hash must match, and the security runner
 and wrapper hashes must be recorded. HQ-2.4 and the secure loader stay in the
-runtime repository.
+optional consumer integration test.
 
 `--selftest` mutates a copy of a real record and proves each mutation is
 rejected.
@@ -55,7 +55,7 @@ def validate(record_path: pathlib.Path, repo_root: pathlib.Path) -> list[str]:
     if set(tests) != set(EXPECTED):
         errors.append(f"tests are {sorted(tests)}, not the security profile")
     if "HQ-2.4" in tests:
-        errors.append("HQ-2.4 must stay in the runtime repository")
+        errors.append("HQ-2.4 must stay in the consumer integration test")
 
     for test_id, name in EXPECTED.items():
         item = tests.get(test_id)

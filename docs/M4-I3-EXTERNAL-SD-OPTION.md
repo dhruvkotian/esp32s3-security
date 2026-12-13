@@ -8,9 +8,10 @@ needs.
 Camera support is not required for M4. Nothing here depends on the S3-CAM or
 on its camera.
 
-## 1. What the runtime needs
+## 1. What the consumer needs
 
-The runtime uses SDMMC in 1-bit mode, which needs three signals:
+A consumer that streams model data from SD uses SDMMC in 1-bit mode, which
+needs three signals:
 
 | Signal | Role |
 |---|---|
@@ -18,13 +19,14 @@ The runtime uses SDMMC in 1-bit mode, which needs three signals:
 | CLK | clock |
 | D0 | data |
 
-The pins and frequency are runtime configuration, not compile-time constants:
+The pins and frequency are consumer configuration, not compile-time
+constants. A representative consumer exposes:
 
-- `LlmRuntimeConfig::sdCmd`, default `38`
-- `LlmRuntimeConfig::sdClk`, default `39`
-- `LlmRuntimeConfig::sdD0`, default `40`
-- `LlmRuntimeConfig::sdFreqKhz`, default `40000`
-- `LlmRuntimeConfig::mountSd` is optional and defaults to `true`
+- `sdCmd`, default `38`
+- `sdClk`, default `39`
+- `sdD0`, default `40`
+- `sdFreqKhz`, default `40000`
+- `mountSd`, optional and default `true`
 
 So an external socket can use any three free GPIOs. The documented 38/39/40
 profile is a default, not a requirement.
@@ -83,8 +85,8 @@ wiring.
 2. Rebuild the probe with the chosen CMD, CLK and D0 values and confirm card
    init, MBR and FAT reads. The probe source is in
    `logs/m4/gate3-readiness/boards/hardware-probe/`.
-3. Only then set the same pins in `LlmRuntimeConfig` and mount through the
-   runtime.
+3. Only then set the same pins in the consumer configuration and mount
+   through the consumer.
 4. Record the wiring, pin numbers and observed frequency in the board record.
 
 ## 6. Confirmed and still to verify

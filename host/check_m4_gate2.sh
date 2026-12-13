@@ -1,21 +1,20 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
-# M4-I3 Gate 2 evidence gate, security half.
+# M4-I3 Gate 2 evidence gate, standalone security profile.
 #
-# Gate 2 is split between the two repositories.
+# Gate 2 has a standalone core and an optional consumer integration test.
 #
-#   Security owns HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5, HQ-2.6 and HQ-2.7: device
-#   identity, challenge verification, provisioning records, generation vectors
-#   and trust state.
+#   This repository owns HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5, HQ-2.6 and HQ-2.7:
+#   device identity, challenge verification, provisioning records, generation
+#   vectors and trust state.
 #
-#   Runtime owns HQ-2.4 and the secure loader: package authentication, model
-#   package verification, secure loader execution and model integrity.
+#   The consumer owns HQ-2.4 and the secure loader: package authentication,
+#   model package verification, secure loader execution and model integrity.
 #
-# This entry point therefore runs the security profile only. The full
-# seven-test record and the HQ-2.4 ordering evidence are validated in the
-# runtime repository by `host/check_secure_loader_evidence.sh`. The two record
-# sets are never combined here, because a combined run would need both trees at
-# once and the repositories must stay independently buildable.
+# This entry point therefore runs the security profile only. HQ-2.4 ordering
+# evidence is validated by a consumer that opts into the integration test. The
+# two record sets are never combined here, so this repository builds and tests
+# without an external checkout.
 #
 # This gate is host-only. It must not open a serial device or touch an eFuse.
 #
@@ -26,6 +25,6 @@ set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 
 printf 'NOTE  security Gate 2 profile: HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5, HQ-2.6, HQ-2.7\n'
-printf 'NOTE  HQ-2.4 and the secure loader are validated in the runtime repository\n'
+printf 'NOTE  HQ-2.4 and the secure loader are an optional consumer integration test\n'
 
 exec sh "$HERE/check_security_gate2.sh"

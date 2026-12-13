@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Check relative links in the tracked Markdown documents.
 
-Every relative link target must exist in this repository, so a document cannot
-point at a path that the import left behind. Fenced code blocks and inline code
-spans are ignored, because they carry examples rather than links.
+Every relative link target must exist in this repository, so no document points
+at a path that is not shipped. Fenced code blocks and inline code spans are
+ignored, because they carry examples rather than links.
 
-One exception is allowed. Revision 1 of `docs/M4-PROVISIONING.md` is
-byte-pinned by `host/check_m4_docs.sh` and is reproduced without edits. Its
-reference list still names five M1 to M3 documents that live in
-`dhruvkotian/esp32s3-llm-runtime`. Those pairs are listed explicitly below and
-reported. An entry that no longer matches a link is a failure, so the exception
-cannot outlive the text it covers.
+One exception is allowed. The archived revision 1 of the provisioning design is
+byte-pinned by `host/check_m4_docs.sh` and is preserved without edits. Its
+reference list still names five background documents that are not part of this
+repository. Those pairs are listed explicitly below and reported. An entry that
+no longer matches a link is a failure, so the exception cannot outlive the text
+it covers.
 
 The check is host-only. It reads tracked files and opens no device.
 
@@ -33,9 +33,9 @@ LINK = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE = re.compile(r"`+[^`\n]*`+")
 FENCE = "```"
 
-# Revision 1 of the design record is frozen. These five targets resolve in the
-# runtime repository, not in this one.
-PINNED_DOC = "docs/M4-PROVISIONING.md"
+# Revision 1 of the design record is archived and frozen. These five targets
+# are background documents that are not shipped in this repository.
+PINNED_DOC = "docs/archive/M4-PROVISIONING-v1.md"
 RUNTIME_DOCS = (
     "SECURITY-THREAT-MODEL.md",
     "MODEL-PACKAGE-FORMAT.md",
@@ -44,8 +44,8 @@ RUNTIME_DOCS = (
     "PERFORMANCE-ATTRIBUTION.md",
 )
 ALLOWED = {
-    (PINNED_DOC, target): "revision 1 is byte-pinned; the target lives in "
-    "dhruvkotian/esp32s3-llm-runtime"
+    (PINNED_DOC, target): "the archived revision 1 is byte-pinned; the target "
+    "is background material and is not shipped here"
     for target in RUNTIME_DOCS
 }
 

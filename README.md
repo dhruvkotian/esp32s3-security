@@ -1,74 +1,85 @@
 # esp32s3-security
 
-Device-security work packages for the ESP32-S3 LLM runtime, split out of
-`dhruvkotian/esp32s3-llm-runtime` so that the M4 and H1 to H7 security work can
-be reviewed, tested and audited on its own.
+ESP32-S3 device security framework for cryptographic identity, secure
+provisioning, hardware-backed trust, protected model access, OTA security and
+device lifecycle management.
 
-This repository owns M4 onward: device trust, cryptographic identity,
-provisioning, hardware security, OTA security and the security lifecycle. It
-also carries the H1 to H7 hardware work packages as M4 work packages.
-
-The runtime repository keeps M1 to M3: the inference engine, kernels, KV cache,
-MoE, model loading, benchmarks, Arduino metadata and the runtime APIs.
+The repository supplies host-testable security components, ESP-IDF components
+and qualification tooling. The provider ABI is the interface an application
+consumer links against. It is a general consumer contract, not a dependency on
+a particular application tree: the standalone host gates, provider ABI checks
+and ESP-IDF builds in this repository do not require an external checkout.
 
 ## Status
 
-This is a migration in progress. Software and host validation is implemented
-and green. Several hardware stages are blocked on boards, a production root
-ceremony and an independent witness. The status documents state that
-explicitly:
+Host validation, provider ABI tests and the standalone ESP-IDF builds are
+implemented and green. A fail-closed integration image has booted on a lab
+ESP32-S3 and is recorded in `docs/HARDWARE-EVIDENCE.md`. That run proves the
+provider and model-key paths fail closed with no backend installed.
 
-- `docs/M4-I3-REMAINING-WORK.md`
-- `docs/M4-I3-STATUS-COMPACTION.md`
-- `docs/M4-I3-GATE3-READINESS.md`
+Hardware qualification that needs irreversible state remains blocked. No eFuse
+burn, Secure Boot enrolment, flash-encryption activation, production root
+ceremony or provisioned-key operation is claimed. Synthetic fixtures are
+labelled synthetic and are never presented as hardware results.
 
-Host validation proves host logic. It does not prove that an ESP32-S3 enforces
-a hardware protection. Synthetic fixtures exercise validation code and are
-labelled as synthetic wherever they appear. No host result is described as a
-hardware result.
+Capability status is tracked in `docs/CAPABILITY-MATRIX.md`. The four levels
+are kept separate:
 
-## Scope
+| Level | Meaning |
+| --- | --- |
+| Host tested | The logic runs on the host with test backends and fixtures |
+| ESP-IDF build tested | The component or application builds for `esp32s3` |
+| ESP32-S3 integration tested | A non-destructive image boots on a lab board |
+| Hardware qualified | Provisioned keys and irreversible operations are exercised |
 
-Security owned:
+The fail-closed board boot belongs to the third level. It is not
+provisioned-provider qualification.
 
-- device identity export and challenge verification
-- provisioning records, provisioning state and recovery
-- D_UNWRAP key wrapping and the unwrap device port
-- security generation, `SECURE_VERSION` and OTA selection
-- release authorisation and trust state
+## What it provides
+
+- Device identity export and challenge verification
+- Provisioning records, provisioning state and recovery
+- `D_UNWRAP` key wrapping and the unwrap device port
+- Security generation, `SECURE_VERSION` and OTA selection
+- Release authorisation and trust state
 - eFuse preflight, first-boot side effects and decommission
-- the H3 to H7 evidence packs and run packs
+- Protected model access through a provider ABI with a one-tile key lifetime
+- Qualification records, run packs and evidence classification
 
-Runtime owned, consumed through the provider interface:
+The H1 to H7 work packages describe the hardware security programme. They are
+qualification material, not a claim that the hardware stage has passed.
 
-- package authentication, model package verification and model integrity
-- secure loader execution and plaintext-release ordering
+## Architecture
 
-## Provider interface
+`docs/ARCHITECTURE.md` describes the trust boundaries, the component map and
+the consumer integration model. In summary:
 
-`include/esp32s3_security_provider.h` is the canonical provider ABI header.
-It lives here now that the split assigns M4 integration to this repository.
-The runtime M1 to M3 tree does not carry a copy, and a combined build consumes
-this header from here. This repository implements the interface and carries an
-ABI test and a pinned digest:
+- The security components own identity, provisioning, generation, state, OTA
+  observation, preflight and lifecycle.
+- The provider ABI owns the boundary between the security library and an
+  application that needs an authenticated model key.
+- The application consumer supplies the platform backend and calls
+  `esp32s3_sec_model_key()` for one authenticated tile at a time.
+- A combined consumer image is an optional integration test. The standalone
+  security build and host gates do not compile or clone the consumer.
 
-- `include/esp32s3_security_provider.sha256`
-- `src/provider/`
-- `tests/provider_abi_test.c`
-- `host/check_provider_abi.sh`
+## Provider ABI
+
+`include/esp32s3_security_provider.h` is the canonical provider interface.
+The pinned digest is in `include/esp32s3_security_provider.sha256`. The
+implementation lives in `src/provider/`, and the contract is documented in
+`docs/PROVIDER-CONTRACT.md`.
 
 The real provider and the stub provider are mutually exclusive. The selector
 guard rejects a build that enables both, and the duplicate-symbol link test
 proves two implementations cannot coexist. The stub fails closed and is
 test-only.
 
-`esp32s3_sec_model_key()` documents the ownership and lifetime contract in the
-header and in `docs/PROVIDER-CONTRACT.md`: caller-owned output, one
-authenticated tile operation per key, plaintext for that operation only,
-immediate caller-side zeroisation, no caching, no logging and no
-provider-retained pointer. The maximum key length is
-`ESP32S3_SEC_MODEL_KEY_MAX`, and a shorter output buffer is rejected before any
-plaintext is written.
+`esp32s3_sec_model_key()` returns caller-owned plaintext for one authenticated
+tile operation only. The contract requires immediate caller-side zeroisation,
+no caching, no logging and no provider-retained pointer. The maximum key
+length is `ESP32S3_SEC_MODEL_KEY_MAX`, and a shorter output buffer is rejected
+before any plaintext is written.
 
 The host gate proves both provider requirements explicitly:
 `make check-provider-exclusion` runs the compile-option check and the negative
@@ -76,53 +87,50 @@ duplicate-symbol link test, and `make check-provider-model-key` runs the
 maximum-length, short-buffer, zeroisation, no-cache, no-pointer-retention and
 one-tile consumer tests. Each claim has a named PASS line in the CI log.
 
-## Vendored SHA-256
-
-One copy of SHA-256 and HMAC-SHA256 lives in `third_party/sha256/`. It is test
-support, not a product crypto provider. Provenance, digests, the NIST and RFC
-4231 vectors and the differential regression are recorded in
-`third_party/sha256/PROVENANCE.md`, `third_party/sha256/SHA256SUMS`,
-`third_party/sha256/NIST-VECTORS.txt` and `docs/SHA256-VENDOR.md`.
-
 ## Layout
 
 - `components/` security components: provisioning, generation, preflight,
   unwrap port, state port, OTA port and the qualification-only D_SIGN adapter
 - `examples/` ESP-IDF examples for the preflight and generation components
-- `include/` the pinned provider header and its digest
+- `include/` the provider interface and its pinned digest
 - `src/provider/` the provider implementation and selector guard
 - `test_apps/` ESP-IDF test applications and qualification apps
 - `host/` host gates and probes
 - `tests/` standalone host tests
 - `tools/` host tooling, including fresh DS key generation
-- `docs/` design, plan, status, run pack and qualification documents
+- `docs/` architecture, design, plan, status, run pack and qualification documents
 - `logs/` evidence records, with synthetic fixtures labelled as such
 
-## Host gates
+## Build and test
 
-Run from `host/`:
+Host requirements are a C compiler, Python 3, the Python `cryptography`
+package and OpenSSL development headers.
+
+Run the host suite from `host/`:
 
 ```sh
-sh ./check_m4_provisioning.sh
-sh ./check_m4_generation.sh
-sh ./check_m4_unwrap.sh
-sh ./check_m4_dsign.sh
-sh ./check_m4_ds_params.sh
-sh ./check_m4_ds_record.sh
-sh ./check_m4_ds_e2e.sh
-sh ./check_provider_abi.sh
-sh ./check_sha256_vendor.sh
-sh ./check_m4_gate3_readiness.sh
-sh ./check_security_gate2.sh
+make check-provider-abi
+make check-provider-exclusion
+make check-provider-model-key
+make check-sha256-vendor
+make check-legacy-ds
+make check-m4-provisioning
+make check-m4-generation
+make check-m4-unwrap
+make check-m4-dsign
+make check-m4-ds-params
+make check-m4-ds-record
+make check-m4-ds-e2e
+make check-m4-gate3-readiness
+make check-security-gate2
+make check-doc-links
 ```
 
-`host/check_security_gate2.sh` runs the security half of Gate 2: HQ-2.1,
-HQ-2.2, HQ-2.3, HQ-2.5, HQ-2.6 and HQ-2.7. HQ-2.4 and the secure loader are
-validated in the runtime repository.
+The complete gate list, including build-only targets, is in
+`docs/M4-I3-HOST-GATES.md`. `docs/CAPABILITY-MATRIX.md` maps each capability to
+the level it has reached.
 
-## ESP-IDF build
-
-The test applications are ESP-IDF projects and build for `esp32s3`:
+The test applications build with ESP-IDF v5.4.4 for `esp32s3`:
 
 ```sh
 cd test_apps/m4_power_bench
@@ -131,7 +139,23 @@ idf.py build
 ```
 
 Components are consumed from `components/` through `EXTRA_COMPONENT_DIRS` in
-each application's `CMakeLists.txt`.
+each application's `CMakeLists.txt`. A fresh clone builds and passes the host
+suite without files, weights or libraries from another project.
+
+## Documentation
+
+- `docs/README.md` is the documentation index
+- `docs/ARCHITECTURE.md` covers trust boundaries and the consumer model
+- `docs/CAPABILITY-MATRIX.md` records host, build, integration and
+  qualification status
+- `docs/PROVIDER-CONTRACT.md` defines the provider ABI and key lifetime
+- `docs/M4-PROVISIONING.md` is the production provisioning and trust design
+- `docs/M4-I3-DEVICE-PACKAGES.md` defines the device-package interfaces
+- `docs/M4-I3-DSIGN-SEQUENCE.md` covers device-generated `D_SIGN`
+- `docs/M4-I3-HARDWARE-QUALIFICATION.md` defines the hardware gates
+- `docs/M4-I3-HOST-GATES.md` lists the host gates
+- `docs/HARDWARE-EVIDENCE.md` records the fail-closed board boot
+- `docs/SHA256-VENDOR.md` records the vendored SHA-256 provenance
 
 ## Hardware operations
 
@@ -150,17 +174,15 @@ fails on the old fixed DS material by name and by digest. The Gate 3 custody
 record under `logs/m4/gate3-readiness/test-keys/` is a clearly synthetic
 fixture; it contains placeholder hashes and no key bytes.
 
+## Contributing and reporting
+
+See `CONTRIBUTING.md` for the build, test and documentation rules. Report
+security vulnerabilities privately as described in `SECURITY.md`. Do not open a
+public issue for a suspected vulnerability.
+
 ## Licence
 
 New first-party code in this repository is GPL-3.0-only. The full text is in
-`LICENSE`. Imported files keep their existing licence. Third-party notices are
-in `THIRD_PARTY_NOTICES.md`.
-
-## Migration provenance
-
-`MIGRATION-MAP.md` records every imported path with its source repository,
-branch and commit, source SHA-256, destination path and SHA-256,
-classification, transformation and status. `docs/MIGRATION-POLICY.md` records
-the import, exclusion, redaction and exposure rules that were applied.
-`make check-doc-links` verifies that every relative link in a tracked document
-resolves in this repository.
+`LICENSE`. Third-party notices and technical provenance are in
+`THIRD_PARTY_NOTICES.md` and the `third_party/` records. Release history is in
+`CHANGELOG.md`.

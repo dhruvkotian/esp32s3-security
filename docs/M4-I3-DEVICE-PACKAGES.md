@@ -6,9 +6,9 @@ consumes. It is the contract for the device package that follows the accepted
 M4-I3 host milestones.
 
 The semantic authority stays
-[`M4-PROVISIONING.md`](M4-PROVISIONING.md). The model package stays
-`docs/MODEL-PACKAGE-FORMAT.md` in `dhruvkotian/esp32s3-llm-runtime` revision 2.
-This document adds no model-package revision, no on-device key, no eFuse field,
+[`M4-PROVISIONING.md`](M4-PROVISIONING.md). The model package stays at
+revision 2; this document does not restate its encoding. This document adds no
+model-package revision, no on-device key, no eFuse field,
 no partition and no generation. It adds one station-side manufacturing
 authorisation key, `P_MFG`, whose digest is pinned in station policy and which
 never enters the device. Where the two documents meet, this one names the exact

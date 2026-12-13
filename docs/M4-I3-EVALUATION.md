@@ -8,8 +8,8 @@ procedure remains the normative test list.
 
 Authority: design revision 2 in [`M4-PROVISIONING.md`](M4-PROVISIONING.md),
 [`M4-I3-DEVICE-PACKAGES.md`](M4-I3-DEVICE-PACKAGES.md),
-[`M4-I3-DSIGN-SEQUENCE.md`](M4-I3-DSIGN-SEQUENCE.md) and
-`docs/SECURITY-THREAT-MODEL.md` in `dhruvkotian/esp32s3-llm-runtime`. The model
+[`M4-I3-DSIGN-SEQUENCE.md`](M4-I3-DSIGN-SEQUENCE.md) and the platform notes in
+[`SECURITY-THREAT-MODEL-NOTES.md`](SECURITY-THREAT-MODEL-NOTES.md). The model
 package stays revision 2. The tag `m4-design-baseline-v1` does not move.
 
 ## 1. Research scope
@@ -70,7 +70,7 @@ This is the execution order. Earlier gates are prerequisites, not alternatives.
 | Order | Milestone | Existing procedure | Hardware risk | Current state |
 |---:|---|---|---|---|
 | 1 | Protection scope and claim matrix | this document | none | drafted |
-| 2 | Software cryptographic qualification | Gate 2, split across the security and runtime repositories | none | `PASS` on the two host records |
+| 2 | Software cryptographic qualification | Gate 2, standalone security profile plus optional consumer integration | none | `PASS` on the security host record; HQ-2.4 optional |
 | 3 | Sacrificial-board provisioning | Gate 3, HQ-3.1 to HQ-3.11 | destructive | `BLOCKED`; readiness review `NOT READY` |
 | 4A | `D_UNWRAP` and model loading | Gate 4 gap, proposed HQ-4.10 to HQ-4.14 | destructive board, no burn | `BLOCKED` |
 | 4B | OTA and rollback lifecycle | Gate 4, HQ-4.1 to HQ-4.7 and HQ-4.9 | destructive | `BLOCKED` |
@@ -94,22 +94,24 @@ the evidence is retained.
 | HQ-2.1 | Software HMAC-SHA256 KAT | `host/m4_hq21_probe.c` | `PASS` | RFC 4231 cases 1 to 7, `K_wrap`, `K_floor` and `K_state`, domain separation, wrong key and label, explicit buffer wipe. Not the toy `SHA256(key \|\| data)` MAC in `host/m4_generation_probe.c`. |
 | HQ-2.2 | `D_UNWRAP` seal and unseal | `host/check_m4_unwrap.sh` | `PASS` | AES-256-GCM known-answer, tag tamper, nonce reuse, padding hash. |
 | HQ-2.3 | RSA software profile | `tools/m4_identity.py self-test` | `PASS` | RSASSA-PKCS1-v1_5 SHA-256, substituted key, one-bit change, short signature. |
-| HQ-2.4 | Package authentication ordering | Runtime owned: `tools/secure_loader_runner.py`, `host/secure_probe.c` in `dhruvkotian/esp32s3-llm-runtime` | `PASS` in the runtime repository | Signature, then DEK unwrap, then tag check, then plaintext release. Unauthorised unwrap and unauthenticated release are separate assertions. A late tamper after 11 authenticated tiles returns no plaintext, and the device loader wipes plaintext appended before the failure. Temporary plaintext inside a cryptographic operation and plaintext released to the runtime are different boundaries. |
+| HQ-2.4 | Package authentication ordering | Optional consumer integration: `tools/secure_loader_runner.py` and `host/secure_probe.c` are supplied by the consuming application | `PASS` in the consumer integration test | Signature, then DEK unwrap, then tag check, then plaintext release. Unauthorised unwrap and unauthenticated release are separate assertions. A late tamper after 11 authenticated tiles returns no plaintext, and the device loader wipes plaintext appended before the failure. Temporary plaintext inside a cryptographic operation and plaintext released to the caller are different boundaries. |
 | HQ-2.5 | Device identity, software | `tools/m4_identity.py self-test` | `PASS` | `m4/id-challenge/v1`, replay refusal, substituted `D_SIGN` key and `D_ID`. |
 | HQ-2.6 | State and generation records | `host/check_m4_provisioning.sh`, `host/check_m4_generation.sh` | `PASS` | Replay refusal, `prev_hash`, power-loss injection, terminal `G = 16`. |
 | HQ-2.7 | Raw `SECURE_VERSION` | `host/check_m4_generation.sh` | `PASS` | Non-prefix detection, no popcount, partial-prefix refusal. |
 
-Gate 2 is split. This repository exits `PASS` only when the six security-owned
-tests have a retained transcript for the same toolchain and commit. HQ-2.4 and
-the secure loader are recorded independently in the runtime repository.
+Gate 2 has a standalone core and an optional consumer integration test. This
+repository exits `PASS` only when the six security-owned tests have a retained
+transcript for the same toolchain and commit. HQ-2.4 and the secure loader are
+recorded independently by a consumer that opts into the integration test.
 `tools/m4_gate2_runner.py` produces the security record and
 `host/check_m4_gate2.sh` checks it; the record includes the commit, worktree
 state, toolchain, commands, log hashes and artifact hashes. The record is not a
 hardware qualification: the HMAC peripheral, the DS peripheral and a burned key
 are Gate 3.
 
-The combined seven-test record from the restricted tree is excluded by the
-migration. Each repository regenerates its own record. Paths inside a record are
+The combined seven-test record from the restricted environment is excluded.
+The standalone security profile regenerates its own record, and a consumer
+integration test records its half separately. Paths inside a record are
 relative to the record directory, so the
 bundle can be copied. Reproduce it from a clean checkout with `--from-clean
 --verify`.
@@ -152,10 +154,9 @@ Gate 4A is currently missing from the procedure. It must cover:
 | HQ-4.13 | Interrupted loading | A cut during read, authenticate or decrypt leaves no plaintext on SD and recovers on the next boot |
 | HQ-4.14 | Residency and cost | Peak plaintext bytes, integrated byte-us, load time, inference throughput, RAM/PSRAM use and flash/SD overhead are recorded |
 
-HQ-4.14 must use the exposure counters in
-`docs/BOUNDED-TILE-EXECUTION.md` in `dhruvkotian/esp32s3-llm-runtime`, not an
-estimate. The test also verifies that plaintext model data is never written to
-the SD card.
+HQ-4.14 must use the exposure counters defined for bounded-tile execution, not
+an estimate. The test also verifies that plaintext model data is never written
+to the SD card.
 
 Gate 4B covers HQ-4.1 to HQ-4.7 and HQ-4.9. Gate 4C covers HQ-4.8 and the
 terminal `KEY5` state. Gate 4C is terminal: it is not a routine reset or a
@@ -277,9 +278,8 @@ The claims that must not be made are:
   passes.
 
 The security Gate 2 record is generated by `tools/m4_gate2_runner.py` and
-checked by `make check-m4-gate2`. The runtime half is generated by
-`tools/secure_loader_runner.py` there and checked by
-`host/check_secure_loader_evidence.sh`. Each record is tied to one commit and
-one set of artifact hashes.
+checked by `make check-m4-gate2`. The optional consumer half is generated by a
+secure-loader runner in the consumer and checked by its own evidence gate.
+Each record is tied to one commit and one set of artifact hashes.
 It does not prove the HMAC peripheral, the DS peripheral, a burned key or any
 model-loading behaviour.

@@ -1,12 +1,15 @@
 # M4: production provisioning, device trust and measurement reporting
 
 <!-- design-revision-2-start -->
-Design revision: 2 (amendment A1, section 13). Revision 1 remains frozen and
-tagged as `m4-design-baseline-v1`
-(`d98aaa5c935afee98a5bbd712673bf458e6d2c05`). Section 13 is additive: it leaves
-sections 1 to 12 in place and is authoritative where it differs from them.
-Correction A3 at the end supersedes the "No eFuse has been burned" sentence
-below and scopes the ALLOW_EFUSE_RD_DIS rejection to the production build.
+Design revision: 2 (amendment A1, section 13). Revision 1 is preserved byte for
+byte as `docs/archive/M4-PROVISIONING-v1.md` and tagged as
+`m4-design-baseline-v1` (`d98aaa5c935afee98a5bbd712673bf458e6d2c05`).
+Section 13 is additive: it leaves sections 1 to 12 in place and is
+authoritative where it differs from them. This revision replaces the relative
+reference links in section 12 with plain citations so the document is
+self-contained. Correction A3 at the end supersedes the "No eFuse has been
+burned" sentence below and scopes the ALLOW_EFUSE_RD_DIS rejection to the
+production build.
 <!-- design-revision-2-end -->
 Status: design. Nothing in this document is implemented, provisioned or
 qualified. No eFuse has been burned. M1 to M3 remain the implemented and
@@ -2242,15 +2245,13 @@ demonstration that the at-rest claim does not become a runtime claim.
 
 ## 12. References
 
-- [`docs/SECURITY-THREAT-MODEL.md`](SECURITY-THREAT-MODEL.md): M0 assets,
-  trust boundaries, properties and the frozen v1 decisions.
-- [`docs/MODEL-PACKAGE-FORMAT.md`](MODEL-PACKAGE-FORMAT.md): revision 2 package,
-  envelope and AAD.
-- [`docs/CONFIDENTIAL-LOADER.md`](CONFIDENTIAL-LOADER.md): M1c loader and the
-  current development key handling.
-- [`docs/ENCRYPTED-MOE.md`](ENCRYPTED-MOE.md): M3 selective expert streaming.
-- [`docs/PERFORMANCE-ATTRIBUTION.md`](PERFORMANCE-ATTRIBUTION.md): M3
-  performance and routing evidence.
+- M0 to M3 design records: the platform threat model (M0 assets, trust
+  boundaries, properties and the frozen v1 decisions), the model package
+  format (revision 2 package, envelope and AAD), the confidential loader
+  (M1c loader and development key handling), encrypted MoE (M3 selective
+  expert streaming) and performance attribution (M3 performance and routing
+  evidence). These are background records and are not part of this
+  repository. Every fact this document relies on is restated here.
 - ESP-IDF 5.4.4, `docs/en/security/secure-boot-v2.rst`: digest slots,
   read-protected versus non-read-protected keys, unused-slot revocation and
   `CONFIG_SECURE_BOOT_V2_ALLOW_EFUSE_RD_DIS`.

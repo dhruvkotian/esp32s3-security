@@ -7,9 +7,10 @@ output, commit, toolchain and source-artifact hashes, and fails when an
 expected test is absent, a marker is missing, a command fails or a declared
 artifact cannot be hashed.
 
-Gate 2 is split. HQ-2.4 and the secure loader belong to the runtime repository
-and are recorded by `tools/secure_loader_runner.py` there. This runner never
-invokes the runtime runner and never reads a runtime partition table.
+Gate 2 has a standalone core and an optional consumer integration test.
+HQ-2.4 and the secure loader belong to the consumer and are recorded by its
+own secure-loader runner. This runner never invokes a consumer runner and never
+reads a consumer partition table.
 
 The runner is host-only. It must not use a board, an eFuse key or a serial
 device. A clean worktree is required by default; use --allow-dirty only while

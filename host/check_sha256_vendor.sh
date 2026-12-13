@@ -3,13 +3,13 @@
 # Vendored SHA-256 provenance and known-answer gate.
 #
 # Proves the vendored copy matches its recorded digest, executes the NIST and
-# RFC 4231 vectors, and runs the differential regression against the pinned
-# runtime implementation when RUNTIME_TREE points at a runtime checkout.
+# RFC 4231 vectors, and runs the differential regression against a pinned
+# reference implementation when REFERENCE_TREE points at a reference checkout.
 #
-# The differential regression never includes the runtime tree by relative path.
-# The path is supplied by the caller. When it is absent the gate still passes
-# the known-answer vectors and reports the differential as not run, so the
-# security repository can build on its own.
+# The differential regression never includes the reference tree by relative
+# path. The path is supplied by the caller. When it is absent the gate still
+# passes the known-answer vectors and reports the differential as not run, so
+# this repository builds on its own.
 
 set -u
 
@@ -39,20 +39,20 @@ else
     bad "the vendored SHA-256 passes the NIST and RFC 4231 vectors"
 fi
 
-RUNTIME_TREE=${RUNTIME_TREE:-}
-if [ -n "$RUNTIME_TREE" ]; then
-    if [ ! -f "$RUNTIME_TREE/src/secure/rt_sec_format.c" ]; then
-        bad "RUNTIME_TREE contains the pinned runtime implementation"
-    elif "$CC" $COMMON -I"$RUNTIME_TREE/src" \
+REFERENCE_TREE=${REFERENCE_TREE:-}
+if [ -n "$REFERENCE_TREE" ]; then
+    if [ ! -f "$REFERENCE_TREE/src/secure/rt_sec_format.c" ]; then
+        bad "REFERENCE_TREE contains the pinned reference implementation"
+    elif "$CC" $COMMON -I"$REFERENCE_TREE/src" \
             -o "$BUILD/diff" "$ROOT/tests/sha256_diff_test.c" \
-            "$VENDOR/sha256.c" "$RUNTIME_TREE/src/secure/rt_sec_format.c" \
+            "$VENDOR/sha256.c" "$REFERENCE_TREE/src/secure/rt_sec_format.c" \
         && "$BUILD/diff"; then
-        pass "the vendored SHA-256 matches the pinned runtime implementation"
+        pass "the vendored SHA-256 matches the pinned reference implementation"
     else
-        bad "the vendored SHA-256 matches the pinned runtime implementation"
+        bad "the vendored SHA-256 matches the pinned reference implementation"
     fi
 else
-    printf 'SKIP  differential regression: set RUNTIME_TREE to a pinned runtime checkout\n'
+    printf 'SKIP  differential regression: set REFERENCE_TREE to a pinned reference checkout\n'
 fi
 
 if [ "$fail" -ne 0 ]; then

@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Provider ABI, behaviour and mutual-exclusion gate.
 #
-# The runtime repository owns the canonical header. This repository carries a
-# pinned copy and one implementation at a time. This gate proves:
+# This repository owns the canonical header and ships one implementation at a
+# time. This gate proves:
 #   - the pinned copy matches the recorded digest;
 #   - the header compiles with all agreed constants;
 #   - the stub and the real provider each satisfy the ABI;
@@ -39,7 +39,7 @@ case "$MODE" in
         ;;
 esac
 
-PINNED_SHA256=eb690672decd71501803142c0d9a98f06c26a64f8d485389f104f48208b7dc38
+PINNED_SHA256=400d655e5b7bd8893d7b30af810e456f52824d4ef2e6934b8c46c2ed9d3d1454
 COMMON="-std=c11 -Wall -Wextra -Werror -I$INC"
 
 fail=0

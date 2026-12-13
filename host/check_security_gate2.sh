@@ -1,10 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-3.0-only
-# Security-owned Gate 2 evidence gate.
+# Standalone security Gate 2 evidence gate.
 #
 # Runs the security profile of the Gate 2 evidence runner: HQ-2.1, HQ-2.2,
 # HQ-2.3, HQ-2.5, HQ-2.6 and HQ-2.7. The package-authentication ordering test
-# (HQ-2.4) and the secure loader remain in the runtime repository.
+# (HQ-2.4) and the secure loader belong to the optional consumer integration
+# test.
 #
 # The gate then checks the record itself: all six security tests are present,
 # HQ-2.4 is absent, every verdict is PASS, every log and artifact hash matches

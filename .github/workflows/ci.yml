@@ -6,8 +6,9 @@ name: CI
 # activation or other irreversible hardware operation. Board work is
 # maintainer-controlled and self-hosted. See docs/M4-I3-HARDWARE-QUALIFICATION.md.
 #
-# The security half of Gate 2 runs here (HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5,
-# HQ-2.6, HQ-2.7). HQ-2.4 and the secure loader run in the runtime repository.
+# The standalone Gate 2 tests run here (HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5,
+# HQ-2.6, HQ-2.7). HQ-2.4 is an optional provider-consumer integration test and
+# is not a prerequisite for this repository's gates.
 #
 # Synthetic fixtures exercise validation logic. They are labelled synthetic and
 # are not hardware evidence.
@@ -229,7 +230,7 @@ jobs:
           bash scripts/test_build_record.sh
 
   docs:
-    name: Text and provenance checks
+    name: Text and documentation checks
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -243,9 +244,6 @@ jobs:
             echo "non-ASCII text found"
             exit 1
           fi
-
-      - name: Import map destination digests
-        run: python3 tools/verify_migration_map.py
 
       - name: Relative documentation links
         run: python3 tools/check_doc_links.py

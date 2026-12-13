@@ -3,9 +3,9 @@
 #   make check-m4-provisioning   one gate
 #   make clean                   remove host build output
 #
-# There is no runtime host probe here. The M1 to M3 engine, kernels and model
-# loading live in `dhruvkotian/esp32s3-llm-runtime`. This Makefile only drives
-# the security-owned host gates, each of which is a plain shell script.
+# This Makefile drives the security host gates, each of which is a plain shell
+# script. The provider ABI is an application-consumer interface; the standalone
+# gates do not require an external application checkout.
 #
 # Every gate is host-only. None opens a serial device, writes flash or burns an
 # eFuse. Hardware qualification is maintainer-controlled.
@@ -31,7 +31,7 @@ BUILD := build
         check-m4-gate3-matrix check-m4-gate3-testkeys \
         check-provider-abi check-provider-exclusion \
         check-provider-model-key check-sha256-vendor check-legacy-ds \
-        check-migration-map check-doc-links
+        check-doc-links
 
 all:
 	@printf 'No default target. Run a named gate, for example:\n'
@@ -58,11 +58,9 @@ check-sha256-vendor:
 check-legacy-ds:
 	../tests/no_legacy_ds_material.sh
 
-check-migration-map:
-	python3 ../tools/verify_migration_map.py
-
-# Relative Markdown links. The five revision-1 references in the pinned design
-# record are allowlisted explicitly; the check fails if an entry goes stale.
+# Relative Markdown links. The archived design record keeps its original
+# reference list; those five pairs are allowlisted explicitly and the check
+# fails if an entry goes stale.
 check-doc-links:
 	python3 ../tools/check_doc_links.py
 

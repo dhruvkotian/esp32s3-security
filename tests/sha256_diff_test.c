@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Differential regression between the vendored SHA-256 and the pinned runtime
-// implementation. Both are compiled into this test; the runtime tree is passed
-// as an include and source path by the build command.
+// Differential regression between the vendored SHA-256 and a pinned reference
+// implementation. Both are compiled into this test; the reference tree is
+// passed as an include and source path by the build command.
 
 #include "sha256.h"
 #include "secure/rt_sec_format.h"
@@ -12,10 +12,10 @@
 static int compare(const uint8_t *data, size_t len)
 {
     uint8_t vendor[32];
-    uint8_t runtime[32];
+    uint8_t reference[32];
     fake_sha256(data, len, vendor);
-    rt_sec_sha256(data, len, runtime);
-    if (memcmp(vendor, runtime, 32) != 0) {
+    rt_sec_sha256(data, len, reference);
+    if (memcmp(vendor, reference, 32) != 0) {
         fprintf(stderr, "FAIL differential mismatch at length %zu\n", len);
         return 1;
     }

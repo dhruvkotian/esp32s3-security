@@ -5,7 +5,7 @@
 Runs the device-security half of Gate 2: software HMAC, D_UNWRAP, RSA software
 profile, device identity, provisioning state and generation records, and raw
 SECURE_VERSION. The package-authentication ordering test (HQ-2.4) stays in the
-runtime repository, together with the secure loader.
+optional consumer integration test, together with the secure loader.
 
 This wrapper selects the security profile. The shared runner holds the checks.
 """

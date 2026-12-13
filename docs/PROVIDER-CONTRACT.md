@@ -1,9 +1,9 @@
 # Provider contract
 
-`include/esp32s3_security_provider.h` is the canonical ABI between the runtime
-repository and this repository. The canonical copy lives here, in
-`dhruvkotian/esp32s3-security`. The runtime M1 to M3 tree does not carry one.
-This repository implements the interface.
+`include/esp32s3_security_provider.h` is the canonical ABI between the security
+library and an application consumer. The canonical copy lives here, in this
+repository, which also implements the interface. A consumer links the header
+and supplies its side of the contract.
 
 The pinned digest is in `include/esp32s3_security_provider.sha256`. The ABI
 gate recomputes the digest, compiles the header standalone, compiles each
@@ -15,7 +15,7 @@ the behaviour tests.
 - `ESP32S3_SEC_PROVIDER_ABI_VERSION` is 1.
 - A change to a structure layout, an enum value, a function signature or the
   meaning of a status code is an ABI change and requires a version increment
-  here plus a matching update in the runtime consumer.
+  here plus a matching update in the consumer.
 
 ## One implementation only
 
@@ -99,16 +99,17 @@ model_key lifetime results are identifiable in the log.
 ## Backend contract
 
 The platform backend supplies identity, challenge verification, provisioning
-record, generation, trust state and model key unwrap. The runtime supplies
+record, generation, trust state and model key unwrap. The consumer supplies
 package authentication, model package verification and secure loader
 execution. The split is deliberate:
 
 - The security backend answers who the device is, what it is provisioned with
   and whether the trust state allows an operation.
-- The runtime answers whether a package is authentic and whether its plaintext
-  may be released.
+- The consumer answers whether a package is authentic and whether its
+  plaintext may be released.
 
-Neither side reads the other repository's partition tables at build time.
+This repository's standalone gates never read a consumer tree, and a consumer
+build never reads this repository's partition tables at build time.
 
 ## Build selector
 

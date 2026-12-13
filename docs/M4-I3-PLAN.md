@@ -308,7 +308,7 @@ repair mask from the raw field and leaves NVS untouched.
 | WP5 host model | done (host) | `components/m4_provisioning/m4_ota_model.c`, `host/check_m4_ota.sh`, 116 checks over six groups |
 | WP6 `KEY5` planner | done (host) | `components/m4_provisioning/m4_decommission.c`, `host/check_m4_decommission.sh`, 110 checks |
 | Secure structural profile | done (host) | `scripts/structural_check_secure.sh`, `scripts/test_structural_check_secure.sh`, 37 checks; `scripts/build_record_secure.sh` replaces only the structural section of the frozen record |
-| Gate 2 software qualification | done (host) | `tools/m4_gate2_runner.py` and `host/check_m4_gate2.sh`; six security-owned tests recorded with commit, toolchain and artifact hashes. HQ-2.4 and the secure loader are recorded in the runtime repository |
+| Gate 2 software qualification | done (host) | `tools/m4_gate2_runner.py` and `host/check_m4_gate2.sh`; six security-owned tests recorded with commit, toolchain and artifact hashes. HQ-2.4 and the secure loader are recorded by the optional consumer integration test |
 | Next-target security baseline | done (host) | `tools/m4_target_baseline.py`, `host/check_m4_target_baseline.sh`, schema `m4-target-security-baseline/v1` |
 
 ## After H3-B: two tracks

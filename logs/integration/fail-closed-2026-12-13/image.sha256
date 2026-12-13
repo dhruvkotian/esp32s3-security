@@ -1,0 +1,5 @@
+# Hardware build from /tmp/idfbuild-combined. Only combined_security_runtime.bin
+# was written. The existing bootloader was kept, so bootloader.bin was not flashed.
+cbab16474e4faf5f39bf75c079119114f5be1cc4b2fb402b7159715077fc5272  combined_security_runtime.elf
+919c009672afff6198847299f8557299a6a1d6b000722c4462399084851fb1b2  combined_security_runtime.bin
+e24f25850d64a6e34e18ef254d02552020542346844aa5004c3be09ae7390f03  bootloader.bin
