@@ -407,7 +407,7 @@ The remaining review items are excluded, not imported:
 | 1 | `LICENSE` | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` | GPL-3.0-only licence text |
 | 2 | `README.md` | `c092dd3040d679ff05dd6adac442939c110c25f2b9807def0c9e4197e42afb51` | repository overview, scope, gates and status |
 | 3 | `THIRD_PARTY_NOTICES.md` | `48bc0ac8a584801868e43f2a961fb546c43b6af688dbdd70fc6015b216fa4b20` | third-party notices and build-time dependencies |
-| 4 | `docs/MIGRATION-POLICY.md` | `76201c0c67285daf4c0c05154970c51b85645b261083263ceea4a7e65baeda38` | import, exclusion, redaction and exposure policy |
+| 4 | `docs/MIGRATION-POLICY.md` | `8c2b5bde5573d9f0ae7876a522fef1a46ad3da9a80c3ad0d8916d0ac3a971b4d` | import, exclusion, redaction and exposure policy |
 | 5 | `docs/PROVIDER-CONTRACT.md` | `bef9b21f9400633b50157d507eabfd8e9b86c5a5240c178dedd8a41fe452622e` | provider ABI, ownership and model_key lifetime contract |
 | 6 | `docs/SHA256-VENDOR.md` | `0a286a25808cc944c76d0698f60be6be20552321819a47f53cca04ea094a6f21` | SHA-256 vendor provenance and verification |
 | 7 | `host/check_provider_abi.sh` | `de2309df274a5d980d3db88b0118bd9462c8d664ab7d02e7ec71fc12d21b46f2` | provider ABI, selector and duplicate-symbol gate |

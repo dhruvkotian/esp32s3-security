@@ -11,15 +11,16 @@ It is the policy that `MIGRATION-MAP.md` implements.
 | Restricted repository | `dhruvkotian/esp32s3-llm-runtime` |
 | Restricted branch | `m4-i3-provisioning` |
 | Restricted tip | `77b997e31e61616d8d4e509c5dee037592903948` |
-| Public branch | `m4-i3-public-snapshot` |
+| Public branch | `m4-i3-public-snapshot`, retired 2026-12-13 |
 | Public migration source | `9395961150a1a5996fcfedbb32d883e7a90401fb` |
 | Public origin tip at freeze | `b41d50505a9c0d791236152df6728319ef050666` |
-| Origin default branch | `master` at `3a96a2d1a49774509648b3aef7d2f2f848831b85` |
+| Origin default branch | `master` at `3a96a2d1a49774509648b3aef7d2f2f848831b85` at freeze; split to M1 to M3 at `5ddb9336cdbbd22c9d83a06f350c762a5c8e3fc0` |
 | Design tag | `m4-design-baseline-v1`, object `d90036b`, commit `d98aaa5` |
 
 The restricted branch is preserved with its historical hashes. It is not
-pushed and it is not an ancestor of either public ref. No branch is retired by
-this migration.
+pushed and it is not an ancestor of either public ref. The public M4 branches
+were retired from the runtime remote after the import; their content is
+preserved here and `MIGRATION-MAP.md` records the retirement.
 
 ## Import rule
 
