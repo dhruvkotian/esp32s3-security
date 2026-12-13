@@ -1,0 +1,79 @@
+{
+  "schema": "m4-h6-efuse-observation/v1",
+  "target": "synthetic-complete",
+  "date": "2026-12-13",
+  "profile": "qualification-pilot",
+  "source": "synthetic positive fixture",
+  "completeness": "full",
+  "secure_boot": {
+    "enabled": true,
+    "key0_purpose": 9,
+    "key0_readable": true,
+    "key4_purpose": 10,
+    "key4_readable": true,
+    "slot1_revoked": false,
+    "slot2_revoked": true
+  },
+  "flash_encryption": {
+    "enabled": true,
+    "spi_boot_crypt_cnt": 1,
+    "key1_purpose": 4,
+    "key1_read_protected": true,
+    "key1_write_protected": true,
+    "encrypted_partitions": [
+      "bootloader",
+      "partition_table",
+      "app",
+      "m4keys",
+      "m4ds"
+    ]
+  },
+  "key3": {
+    "purpose": 7,
+    "blank": false,
+    "read_protected": true,
+    "write_protected": true
+  },
+  "key5": {
+    "purpose": 0,
+    "purpose_write_protected": true,
+    "read_protected": false,
+    "write_protected": false
+  },
+  "rd_dis": {
+    "block_key0": false,
+    "block_key1": true,
+    "block_key2": true,
+    "block_key3": true,
+    "block_key4": false,
+    "block_key5": false,
+    "block_sys_data2": false
+  },
+  "wr_dis": {
+    "rd_dis": true,
+    "block_key0": true,
+    "block_key1": true,
+    "block_key2": true,
+    "block_key3": true,
+    "block_key4": true,
+    "block_key5": false,
+    "key_purpose_0": true,
+    "key_purpose_1": true,
+    "key_purpose_2": true,
+    "key_purpose_3": true,
+    "key_purpose_4": true,
+    "key_purpose_5": true,
+    "spi_boot_crypt_cnt": false,
+    "secure_boot_en": false,
+    "dis_download_mode": false,
+    "dis_usb_otg_download_mode": false,
+    "block_usr_data": true
+  },
+  "jtag": "permanently_disabled",
+  "download": "rom_download_available",
+  "secure_version": 0,
+  "boot": {
+    "encrypted_app_booted": true,
+    "plaintext_app_rejected": true
+  }
+}

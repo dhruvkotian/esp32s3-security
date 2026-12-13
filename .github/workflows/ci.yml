@@ -1,0 +1,248 @@
+name: CI
+
+# Host and ESP-IDF gates for the security repository.
+#
+# Deliberately absent: any eFuse burn, Secure Boot enrolment, flash-encryption
+# activation or other irreversible hardware operation. Board work is
+# maintainer-controlled and self-hosted. See docs/M4-I3-HARDWARE-QUALIFICATION.md.
+#
+# The security half of Gate 2 runs here (HQ-2.1, HQ-2.2, HQ-2.3, HQ-2.5,
+# HQ-2.6, HQ-2.7). HQ-2.4 and the secure loader run in the runtime repository.
+#
+# Synthetic fixtures exercise validation logic. They are labelled synthetic and
+# are not hardware evidence.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: Host gates
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check cryptography
+          if ! dpkg -s libssl-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libssl-dev
+          fi
+
+      - name: Provider mutual exclusion (build options and duplicate-symbol link)
+        working-directory: host
+        run: sh ./check_provider_abi.sh exclusion
+
+      - name: model_key lifetime and caller zeroisation
+        working-directory: host
+        run: sh ./check_provider_abi.sh model-key
+
+      - name: Vendored SHA-256 provenance and vectors
+        working-directory: host
+        run: sh ./check_sha256_vendor.sh
+
+      - name: Legacy DS material guard
+        run: sh tests/no_legacy_ds_material.sh
+
+      - name: Provisioning state and recovery
+        working-directory: host
+        run: sh ./check_m4_provisioning.sh
+
+      - name: Security generation and SECURE_VERSION
+        working-directory: host
+        run: sh ./check_m4_generation.sh
+
+      - name: D_UNWRAP seal and unseal
+        working-directory: host
+        run: sh ./check_m4_unwrap.sh
+
+      - name: D_UNWRAP device port
+        working-directory: host
+        run: sh ./check_m4_unwrap_port.sh
+
+      - name: Provisioning-state port
+        working-directory: host
+        run: sh ./check_m4_state_port.sh
+
+      - name: Provisioning-state port behaviour
+        working-directory: host
+        run: sh ./test_m4_state_port_behaviour.sh
+
+      - name: Provisioning-state port qualification app
+        working-directory: host
+        run: sh ./check_m4_state_port_qual.sh
+
+      - name: D_SIGN qualification
+        working-directory: host
+        run: sh ./check_m4_dsign.sh
+
+      - name: D_SIGN device adapter
+        working-directory: host
+        run: sh ./check_m4_dsign_device.sh
+
+      - name: DS parameter conversion from fresh material
+        working-directory: host
+        run: sh ./check_m4_ds_params.sh
+
+      - name: Encrypted DS record from fresh material
+        working-directory: host
+        run: sh ./check_m4_ds_record.sh
+
+      - name: End-to-end DS identity
+        working-directory: host
+        run: sh ./check_m4_ds_e2e.sh
+
+      - name: Device identity and challenge
+        working-directory: host
+        run: sh ./check_m4_identity.sh
+
+      - name: Provisioning manifest
+        working-directory: host
+        run: sh ./check_m4_manifest.sh
+
+      - name: Signed factory manifest
+        working-directory: host
+        run: sh ./check_m4_factory.sh
+
+      - name: Provisioning-record sidecar
+        working-directory: host
+        run: sh ./check_m4_record.sh
+
+      - name: Release authorisation
+        working-directory: host
+        run: sh ./check_m4_release_auth.sh
+
+      - name: KEY5 decommission
+        working-directory: host
+        run: sh ./check_m4_decommission.sh
+
+      - name: OTA selection model
+        working-directory: host
+        run: sh ./check_m4_ota.sh
+
+      - name: Read-only OTA observation port
+        working-directory: host
+        run: sh ./check_m4_ota_port.sh
+
+      - name: Read-only OTA observation behaviour
+        working-directory: host
+        run: sh ./test_m4_ota_port_behaviour.sh
+
+      - name: OTA observation qualification app
+        working-directory: host
+        run: sh ./check_m4_ota_port_qual.sh
+
+      - name: H3-A pre-boot OTA metadata capture
+        working-directory: host
+        run: sh ./check_m4_otadata_capture.sh
+
+      - name: H3-B Secure Boot matrix preparation
+        working-directory: host
+        run: sh ./check_m4_h3b_matrix.sh
+
+      - name: H3 evidence validation
+        working-directory: host
+        run: sh ./check_m4_h3_evidence.sh
+
+      - name: Next-target security baseline
+        working-directory: host
+        run: sh ./check_m4_target_baseline.sh
+
+      - name: H6 protection-closure model
+        working-directory: host
+        run: sh ./check_m4_h6_protection.sh
+
+      - name: H7 lifecycle
+        working-directory: host
+        run: sh ./check_m4_h7_lifecycle.sh
+
+      - name: First-boot eFuse side effects
+        working-directory: host
+        run: sh ./check_m4_efuse_first_boot.sh
+
+      - name: Documentation consistency
+        working-directory: host
+        run: sh ./check_m4_docs.sh
+
+      - name: H1 probe sources and record
+        working-directory: host
+        run: sh ./check_m4_h1_probes.sh
+
+      - name: Gate 3 readiness review
+        working-directory: host
+        run: sh ./check_m4_gate3_readiness.sh
+
+      - name: Gate 3 readiness fixtures
+        working-directory: host
+        run: sh ./test_m4_gate3_readiness_fixtures.sh
+
+      - name: Security Gate 2 evidence
+        working-directory: host
+        run: sh ./check_m4_gate2.sh
+
+  idf:
+    name: ESP-IDF build and structural checks
+    runs-on: ubuntu-24.04
+    container: espressif/idf:release-v5.4
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - m4_power_bench
+          - m4_dsign_device
+          - m4_dsign_qualification
+          - m4_entropy_probe
+          - m4_hmac_probe
+          - m4_ota_port
+          - m4_ota_port_qualification
+          - m4_state_port
+          - m4_state_port_qualification
+          - m4_unwrap_port
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ${{ matrix.app }}
+        working-directory: test_apps/${{ matrix.app }}
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py -B "$RUNNER_TEMP/build-${{ matrix.app }}" set-target esp32s3 build
+
+      - name: Structural regression
+        if: matrix.app == 'm4_dsign_qualification'
+        working-directory: test_apps/m4_dsign_qualification
+        run: |
+          . "$IDF_PATH/export.sh"
+          bash scripts/test_structural_check_secure.sh
+
+      - name: Build-record verification
+        if: matrix.app == 'm4_dsign_qualification'
+        working-directory: test_apps/m4_dsign_qualification
+        run: |
+          . "$IDF_PATH/export.sh"
+          bash scripts/test_build_record.sh
+
+  docs:
+    name: Text and provenance checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ASCII only, no em dashes in tracked text
+        run: |
+          if LC_ALL=C grep -rnP '[^\x00-\x7F]' \
+              --include='*.md' --include='*.c' --include='*.h' \
+              --include='*.py' --include='*.sh' --include='*.txt' \
+              --exclude-dir=.git .; then
+            echo "non-ASCII text found"
+            exit 1
+          fi
+
+      - name: Import map destination digests
+        run: python3 tools/verify_migration_map.py

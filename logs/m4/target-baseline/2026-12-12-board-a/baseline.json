@@ -1,0 +1,90 @@
+{
+  "artifacts": {
+    "app_bytes": 217088,
+    "app_sha256": "125f23f2a3a9c6d3e463eb5ae397ca42c6ba1d4121ccc35b1c0d3fe13d2425ea",
+    "build_record_sha256": "d0cca4ebb27ba106216eb3934df09e243a53378bacf238f744f42e5f72e786af",
+    "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20260121) 14.2.0",
+    "hardware_execution": "not_run",
+    "idf_commit": "296b6eab9445fd720e71aecab961e2d3fbca9944",
+    "idf_version": "ESP-IDF v5.4.4"
+  },
+  "board_tag": "board-a",
+  "chip": {
+    "flash_size": "16MB",
+    "model": "ESP32-S3",
+    "revision": "v0.2"
+  },
+  "completeness": {
+    "complete": true,
+    "missing": []
+  },
+  "date": "2026-12-12",
+  "efuse": {
+    "enrolled_digests": [
+      {
+        "block": "BLOCK_KEY0",
+        "digest_sha256_of_digest": "a6d6b7346a80114b42a8e6f88f666002b302f5230dea9029b139e62dc52ec7a2",
+        "purpose": "SECURE_BOOT_DIGEST0"
+      }
+    ],
+    "hmac": {
+      "available": true,
+      "blocks": [
+        "BLOCK_KEY2"
+      ]
+    },
+    "key_purposes": {
+      "BLOCK_KEY0": "SECURE_BOOT_DIGEST0",
+      "BLOCK_KEY1": "USER/EMPTY",
+      "BLOCK_KEY2": "HMAC_UP",
+      "BLOCK_KEY3": "USER/EMPTY",
+      "BLOCK_KEY4": "USER/EMPTY",
+      "BLOCK_KEY5": "USER/EMPTY"
+    },
+    "summary_sha256": null
+  },
+  "mac": "REDACTED",
+  "ota": {
+    "app_slots": [
+      {
+        "label": "ota_0",
+        "offset": "0x20000",
+        "size": "0x300000"
+      },
+      {
+        "label": "ota_1",
+        "offset": "0x320000",
+        "size": "0x300000"
+      }
+    ],
+    "has_factory": false,
+    "otadata": {
+      "flags": 0,
+      "label": "otadata",
+      "offset": 86016,
+      "size": 8192,
+      "subtype": 0,
+      "type": 1
+    },
+    "partition_table_sha256": "da89cb81c7f32e720aaf97e8b598159d53835725b77502a5bc6564cedf0406b7"
+  },
+  "root_profile": {
+    "consistent": true,
+    "declared": "ROOT_KAT_PUBLIC",
+    "hmac_root_digest_sha256": "630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd",
+    "production_ceremony_id": null,
+    "reason": "identifier matches the public KAT root"
+  },
+  "sanitisation": {
+    "ascii_only": true,
+    "mac_redacted": true
+  },
+  "schema": "m4-target-security-baseline/v1",
+  "security": {
+    "flash_encryption": "disabled",
+    "jtag": "permanently disabled",
+    "secure_boot": "enabled",
+    "secure_download_mode": "enabled",
+    "spi_boot_crypt_cnt": "0x0"
+  }
+}

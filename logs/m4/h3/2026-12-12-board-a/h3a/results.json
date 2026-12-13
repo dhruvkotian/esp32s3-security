@@ -1,0 +1,365 @@
+{
+  "app_sha256": "4d08d1b90b85d81a9d9282b6719006604f031dc5d16f7130a9e25032d169af82",
+  "application": "test_apps/m4_ota_port_qualification",
+  "authorisation": "Explicit operator authorisation to use and, if required, sacrifice Board A for H3 qualification, given on 2026-12-12.",
+  "backup": {
+    "restore_note": "The full 16 MiB image was restored and read back; the read hash equals the backup hash exactly.",
+    "restore_sha256": "7ab98a645b4899fc10b6eee5fc46ed1ed109401496874025e0d1ef52a8f1a508",
+    "restore_verified": true,
+    "sha256": "7ab98a645b4899fc10b6eee5fc46ed1ed109401496874025e0d1ef52a8f1a508"
+  },
+  "board_tag": "board-a",
+  "cases": {
+    "both-populated": {
+      "post": {
+        "active_slot": "ota_1",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": false,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": false,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 1,
+            "state": "valid"
+          },
+          "slot1": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 2,
+            "state": "valid"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 1,
+            "state": "valid"
+          },
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 2,
+            "state": "valid"
+          }
+        ],
+        "sector_sha256": [
+          "c5dfd7c68e32bc70d8f3164788ae3ef371e933884ab5a5442b54832eeb345e97",
+          "fae032e76024aa587bbf7ea4ceaa2d5cc21ec5581c359975d5ed4603a431daad"
+        ],
+        "verdict": "both-populated"
+      },
+      "transcript_sha256": "21eb48174bce974f474e7164f423d5c9af60b0020a4063a0b251d4f457a4eb69",
+      "verdict": "match"
+    },
+    "conflicting-metadata": {
+      "post": {
+        "active_slot": "ota_0",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": false,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": false,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 3,
+            "state": "valid"
+          },
+          "slot1": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 3,
+            "state": "invalid"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 3,
+            "state": "valid"
+          },
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 3,
+            "state": "invalid"
+          }
+        ],
+        "sector_sha256": [
+          "eb6f7d21cacf840bbf1757467e339b5c7f040594db784c8c8d985d3ff6927d0e",
+          "5cde412be443455b607817ed72cf57bc6d0ab5e28d9ef76bf5293d29e537bef8"
+        ],
+        "verdict": "conflicting"
+      },
+      "transcript_sha256": "a9563b78b7c8648f5b70798b9adbe49ed7abe10fd0baf6dde7fab998f57c64e5",
+      "verdict": "match"
+    },
+    "erased": {
+      "post": {
+        "active_slot": "ota_0",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": true,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": true,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 1,
+            "state": "valid"
+          },
+          "slot1": {
+            "crc": 0,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": false,
+            "erased": true,
+            "seq": 4294967295,
+            "state": "undefined"
+          },
+          {
+            "crc_ok": false,
+            "erased": true,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        ],
+        "sector_sha256": [
+          "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6",
+          "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+        ],
+        "verdict": "erased"
+      },
+      "transcript_sha256": "fb7fd77c8a1c9ffb14cf63e1d99d03206f907bce02fc9931cfbd9af4afcf625b",
+      "verdict": "rewritten"
+    },
+    "invalid-crc": {
+      "post": {
+        "active_slot": "ota_0",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": false,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": false,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 5,
+            "state": "valid"
+          },
+          "slot1": {
+            "crc": 0,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 6,
+            "state": "valid"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 5,
+            "state": "valid"
+          },
+          {
+            "crc_ok": false,
+            "erased": false,
+            "seq": 6,
+            "state": "valid"
+          }
+        ],
+        "sector_sha256": [
+          "0db3f8a136099ee57a5d5f9391b133f19c6fd7d4e159ecf338411d0d461b938a",
+          "44f5fa877c527a958b6e779d3445cbe8b7ef61072a4a307e425ff3be2cb75f4c"
+        ],
+        "verdict": "invalid-crc"
+      },
+      "transcript_sha256": "6dddaae62ad2eecee0a3231a7f06dbdd30cf5350a4767dc9bcc8f5009dce44fb",
+      "verdict": "match"
+    },
+    "lone-pending-verify": {
+      "post": {
+        "active_slot": "ota_0",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": false,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": true,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 1,
+            "state": "aborted"
+          },
+          "slot1": {
+            "crc": 0,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 1,
+            "state": "pending_verify"
+          },
+          {
+            "crc_ok": false,
+            "erased": true,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        ],
+        "sector_sha256": [
+          "0f00c766e20b2d1785d4a0b8f6e8042ade0679be85539e1c5ebd0c21a5cd5db0",
+          "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+        ],
+        "verdict": "pending-verify"
+      },
+      "transcript_sha256": "68de26c02d05ad021cbf01ca572a8dfd90b12fdbe7e219433fcbf441d9f16d94",
+      "verdict": "rewritten"
+    },
+    "valid-sequence": {
+      "post": {
+        "active_slot": "ota_0",
+        "application_ran": true,
+        "bootloader_set_actual_ota_seq": false,
+        "otadata_state": "POPULATED",
+        "rewrite_observed": false,
+        "slots": {
+          "slot0": {
+            "crc": 1,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 1,
+            "state": "valid"
+          },
+          "slot1": {
+            "crc": 0,
+            "desc": 1,
+            "erased": 0,
+            "image": 1,
+            "present": 1,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        }
+      },
+      "pre": {
+        "entries": [
+          {
+            "crc_ok": true,
+            "erased": false,
+            "seq": 1,
+            "state": "valid"
+          },
+          {
+            "crc_ok": false,
+            "erased": true,
+            "seq": 4294967295,
+            "state": "undefined"
+          }
+        ],
+        "sector_sha256": [
+          "c5dfd7c68e32bc70d8f3164788ae3ef371e933884ab5a5442b54832eeb345e97",
+          "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6"
+        ],
+        "verdict": "valid"
+      },
+      "transcript_sha256": "bc965e7cccd66f0b0489cd516834577f6f0025bd4f7e39d704ad73c283ab6549",
+      "verdict": "match"
+    }
+  },
+  "caveats": [
+    "Single-operator observation; no independent witness.",
+    "Secure Boot signature enforcement is not demonstrated; H3-B is blocked until an authorised burn.",
+    "Board A was reflashed for this run and restored afterwards."
+  ],
+  "chip": "ESP32-S3 (QFN56) revision v0.2",
+  "date": "2026-12-12",
+  "deviation": "H3-A ran on Board A after reflashing the dedicated H3 layout. The pack's default target is a separate sacrificial board; Board A was authorised instead and restored from the verified backup after the run.",
+  "findings": [
+    "The bootloader rewrites an erased otadata to seq=1 VALID before the application runs.",
+    "A lone PENDING_VERIFY entry is converted to ABORTED, not to VALID, because the read-only observer never confirms the image.",
+    "A bad-CRC entry is excluded and the other slot boots unchanged.",
+    "With two valid entries the higher sequence boots and neither sector is rewritten.",
+    "Duplicate sequence numbers with conflicting states boot the valid entry and leave both sectors unchanged."
+  ],
+  "flash": "16 MB",
+  "independent_witness": null,
+  "mac": "REDACTED",
+  "operator": "maintainer",
+  "otadata": {
+    "discovered": true,
+    "offset": "0x15000",
+    "partition_name": "data/ota",
+    "partition_table_sha256": "23a45dc20282e08738a4b7d18830ad2961f9d4d0234bfa10f745d241abfa3395",
+    "size": "0x2000"
+  },
+  "schema": "m4-h3a-preboot-evidence/v1",
+  "status": "COMPLETE_UNWITNESSED",
+  "tier_notes": {
+    "image_checksum_and_descriptor": "Not exercised in this six-case pre-boot run; covered by the earlier H3 observation pack.",
+    "ota_metadata_crc": "The invalid-crc case keeps a bad-CRC entry out of selection.",
+    "secure_boot_signature": "Board A has Secure Boot disabled; H3-B is a separate run."
+  },
+  "verification_tiers": {
+    "image_checksum_and_descriptor": "PENDING",
+    "ota_metadata_crc": "PASS",
+    "secure_boot_signature": "BLOCKED"
+  },
+  "witness_note": "No independent witness was present. The observations are a single-operator record, not an independent attestation."
+}

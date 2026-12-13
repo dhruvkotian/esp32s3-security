@@ -1,0 +1,79 @@
+{
+  "schema": "m4-gate3-test-key-custody/v1",
+  "synthetic": true,
+  "production_key": false,
+  "created_unix": 0,
+  "host": "synthetic-fixture",
+  "tool": "synthetic migration fixture",
+  "key_dir": "<synthetic-fixture-no-key-directory>",
+  "key_dir_mode": "0700",
+  "file_mode": "0600",
+  "keys": [
+    {
+      "role": "D_ROOT",
+      "kind": "raw",
+      "bytes": 32,
+      "file": "d_root.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "public_fingerprint": null,
+      "use": "HMAC root, burned into KEY2 as purpose 8"
+    },
+    {
+      "role": "FLASH_ENCRYPTION",
+      "kind": "raw",
+      "bytes": 32,
+      "file": "xts_key.bin",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002",
+      "public_fingerprint": null,
+      "use": "XTS flash-encryption key, burned into KEY1 as purpose 4"
+    },
+    {
+      "role": "P_SB_ACTIVE",
+      "kind": "rsa-3072-pkcs8",
+      "bytes": 3072,
+      "file": "P_SB_ACTIVE.pem",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000003",
+      "public_fingerprint": "synthetic-fixture-p-sb-active",
+      "use": "Secure Boot digest, burned into KEY0 as purpose 9"
+    },
+    {
+      "role": "P_SB_STANDBY",
+      "kind": "rsa-3072-pkcs8",
+      "bytes": 3072,
+      "file": "P_SB_STANDBY.pem",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000004",
+      "public_fingerprint": "synthetic-fixture-p-sb-standby",
+      "use": "Secure Boot digest, burned into KEY4 as purpose 10"
+    },
+    {
+      "role": "P_ROOT",
+      "kind": "rsa-3072-pkcs8",
+      "bytes": 3072,
+      "file": "P_ROOT.pem",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000005",
+      "public_fingerprint": "synthetic-fixture-p-root",
+      "use": "publisher root that certifies P_REL"
+    },
+    {
+      "role": "P_REL",
+      "kind": "rsa-3072-pkcs8",
+      "bytes": 3072,
+      "file": "P_REL.pem",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000006",
+      "public_fingerprint": "synthetic-fixture-p-rel",
+      "use": "release station that signs manifests, release records and provisioning records"
+    }
+  ],
+  "device_generated": [
+    {
+      "role": "DS_HMAC_KEY",
+      "source": "M4-PROVISIONING.md section 13.5 step 6",
+      "custody": "device only; never held by the station"
+    }
+  ],
+  "notes": [
+    "Synthetic migration fixture. It contains no key material and no key directory.",
+    "The hashes are placeholders and do not correspond to any file or key.",
+    "The DS HMAC key is device-generated and is not part of station custody."
+  ]
+}

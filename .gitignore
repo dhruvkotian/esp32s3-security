@@ -1,0 +1,88 @@
+# Arduino build output
+build/
+*.bin
+*.elf
+*.map
+
+# ESP-IDF generated configuration (sdkconfig.defaults is committed)
+examples/idf_minimal/sdkconfig
+examples/idf_minimal/sdkconfig.old
+examples/idf_minimal/dependencies.lock
+examples/idf_minimal/managed_components/
+examples/idf_component_manager/sdkconfig
+examples/idf_component_manager/sdkconfig.old
+examples/idf_component_manager/dependencies.lock
+examples/idf_component_manager/managed_components/
+examples/secure_loader/sdkconfig
+examples/secure_loader/sdkconfig.old
+examples/secure_loader/dependencies.lock
+examples/secure_loader/managed_components/
+examples/stream_exec/sdkconfig
+examples/stream_exec/sdkconfig.old
+examples/stream_exec/dependencies.lock
+examples/stream_exec/managed_components/
+
+# ESP-IDF compile-check applications (the source is committed, the build is not)
+test_apps/*/sdkconfig
+test_apps/*/sdkconfig.old
+test_apps/*/dependencies.lock
+test_apps/*/build-*/
+test_apps/*/artifacts/
+
+# M4 restricted operational records stay local: signed authorisations, key
+# ceremony records and amendments, custody details and the full evidence tree.
+# Sanitised results are published separately under docs/.
+logs/m4/gate3-readiness/dsign-qualification/
+
+# Host build models (derived; regenerate with `make -C host models`)
+host/models/
+
+# Release assets built for upload; the published copies live on GitHub
+dist/
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+__pycache__/
+*.pyc
+
+# Training and fuzz artifacts
+runs/
+fuzz/corpus/
+fuzz/fuzz_manifest
+fuzz/fuzz_m8
+fuzz/fuzz_tokenizer
+fuzz/crash-*
+fuzz/leak-*
+fuzz/timeout-*
+fuzz/oom-*
+
+examples/m4_preflight/sdkconfig
+examples/m4_preflight/sdkconfig.old
+examples/m4_preflight/dependencies.lock
+examples/m4_preflight/managed_components/
+examples/m4_generation/sdkconfig
+examples/m4_generation/sdkconfig.old
+examples/m4_generation/dependencies.lock
+examples/m4_generation/managed_components/
+
+# M4 key custody: encrypted backups, private keys and passphrases never belong
+# in the repository. Backup A lives on removable media outside the tree.
+*.gpg
+*.pem
+*.key
+*.p12
+*.pfx
+passphrase*
+*passphrase*
+m4-backups/
+sdkconfig.secure
+sdkconfig.secure.old
+
+# The public signing record publishes public keys and signed qualification
+# images only. They were already public before the migration. Private keys
+# remain ignored by the rules above, and this negation is scoped to the single
+# public evidence directory so no other .pem or .bin is unignored.
+!logs/m4/gate3-readiness/dsign-qualification-public/phase1-signing/*.pem
+!logs/m4/gate3-readiness/dsign-qualification-public/phase1-signing/*.bin

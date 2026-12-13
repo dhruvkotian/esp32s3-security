@@ -1,0 +1,51 @@
+PASS        the pack names a schema
+PASS        the pack names a board tag
+PASS        the board tag is not a MAC
+PASS        the published MAC is redacted
+PASS        the operator is named
+PASS        the authorisation is recorded
+INCOMPLETE  an independent witness is named (no independent witness; a complete claim is unsupported)
+PASS        the schema is H3-B signature evidence
+PASS        Secure Boot is enabled on the target
+PASS        the enrolled key digest is recorded
+PASS        the enrolled digest matches key A
+PASS        the read-only eFuse state before enrolment is recorded
+PASS        the read-only eFuse state after enrolment is recorded
+PASS        the four variants are present
+PASS        variant control has a verdict
+PASS        variant control records the ROM verdict
+PASS        variant control records whether the application ran
+PASS        variant control records the reset reason
+PASS        variant modified has a verdict
+PASS        variant modified records the ROM verdict
+PASS        variant modified records whether the application ran
+PASS        variant modified records the reset reason
+PASS        variant wrong-key has a verdict
+PASS        variant wrong-key records the ROM verdict
+PASS        variant wrong-key records whether the application ran
+PASS        variant wrong-key records the reset reason
+PASS        variant invalid-block has a verdict
+PASS        variant invalid-block records the ROM verdict
+PASS        variant invalid-block records whether the application ran
+PASS        variant invalid-block records the reset reason
+PASS        the control image was accepted and booted
+PASS        the modified variant was rejected by the ROM bootloader
+PASS        the modified variant did not run the application
+PASS        the modified variant matches its expectation
+PASS        the wrong-key variant was rejected by the ROM bootloader
+PASS        the wrong-key variant did not run the application
+PASS        the wrong-key variant matches its expectation
+PASS        the invalid-block variant was rejected by the ROM bootloader
+PASS        the invalid-block variant did not run the application
+PASS        the invalid-block variant matches its expectation
+PASS        the key destruction is attested
+PASS        the destruction confirms no copy remains
+PASS        the destroyed key digests are recorded
+PASS        the evidence text is ASCII only
+PASS        the evidence contains no MAC
+PASS        the evidence contains no private-key marker
+PASS        the evidence contains no absolute host path
+
+kind: m4-h3b-signature-evidence/v1
+46 pass, 0 fail, 1 incomplete
+H3 evidence check INCOMPLETE (a complete claim is unsupported)

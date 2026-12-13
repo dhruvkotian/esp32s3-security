@@ -1,0 +1,4 @@
+MAC: 02:00:00:00:00:0a
+Flash ID: 0x001840c2 0x00182018 (synthetic fixture)
+MANUFACTURER: synthetic
+DEVICE: 0x0018

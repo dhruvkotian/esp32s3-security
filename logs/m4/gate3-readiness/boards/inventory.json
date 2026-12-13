@@ -1,0 +1,53 @@
+{
+  "schema": "m4-gate3-board-inventory/v1",
+  "synthetic": true,
+  "captured_unix": 0,
+  "read_only": true,
+  "tools": {
+    "esptool": "synthetic-fixture",
+    "espefuse": "synthetic-fixture"
+  },
+  "board_count_basis": "synthetic migration fixture; no hardware was read",
+  "required_boards": 6,
+  "recommended_with_spare": 7,
+  "allocated_boards": 2,
+  "deficit_consumed": 4,
+  "deficit_with_spare": 5,
+  "board_type_note": "Synthetic identifiers. The real board mapping is not published here.",
+  "boards": [
+    {
+      "mac": "02:00:00:00:00:0a",
+      "port": "/dev/ttyACM0",
+      "chip": "ESP32-S3 (QFN56) rev v0.2",
+      "flash_bytes": 16777216,
+      "psram": "8MB embedded, AP_3v3",
+      "secure_version": 0,
+      "secure_boot_en": false,
+      "rd_dis": "0x00",
+      "wr_dis": "0x00000000",
+      "key_purpose_3": "USER",
+      "key3_blank": true,
+      "board_type": "synthetic board A",
+      "flash_id_snapshot": "02-00-00-00-00-0a/flash-id.txt",
+      "efuse_snapshot": "02-00-00-00-00-0a/efuse-summary.txt",
+      "usb_serial": "<usb-serial-a>"
+    },
+    {
+      "mac": "02:00:00:00:00:0b",
+      "port": "/dev/ttyACM1",
+      "chip": "ESP32-S3 (QFN56) rev v0.2",
+      "flash_bytes": 16777216,
+      "psram": "8MB embedded, AP_3v3",
+      "secure_version": 0,
+      "secure_boot_en": false,
+      "rd_dis": "0x00",
+      "wr_dis": "0x00000000",
+      "key_purpose_3": "USER",
+      "key3_blank": true,
+      "board_type": "synthetic board B",
+      "flash_id_snapshot": "02-00-00-00-00-0b/flash-id.txt",
+      "efuse_snapshot": "02-00-00-00-00-0b/efuse-summary.txt",
+      "usb_serial": "<usb-serial-b>"
+    }
+  ]
+}

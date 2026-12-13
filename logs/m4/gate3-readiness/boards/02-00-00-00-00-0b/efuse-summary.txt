@@ -1,0 +1,21 @@
+SOC: ESP32-S3 (QFN56) rev v0.2
+MAC: 02:00:00:00:00:0b
+Flash ID: 0x001840c2 0x00182018 (synthetic fixture)
+Cryptographic chip revision: 0
+
+Synthetic migration fixture. No hardware was read. This file is not a capture
+from a real device and must not be used as hardware evidence.
+
+Secure boot configuration
+  SECURE_BOOT_EN       = False
+  SECURE_VERSION       = 0 (synthetic)
+  SECURE_BOOT_AGGRESSIVE_REVOKE = False
+
+Read and write disable
+  RD_DIS               = 0x00
+  WR_DIS               = 0x00000000
+
+Key blocks
+  BLOCK_KEY3 
+    = 00 00 00 00 00 00 00 00
+  KEY_PURPOSE_3        = USER

@@ -1,0 +1,186 @@
+{
+  "authorisation": "Explicit operator authorisation to burn Secure Boot v2 eFuses on Board A and run the four-variant rejection matrix, given on 2026-12-12. The operator accepted that the board becomes signed-boot only and that the factory image becomes archive-only.",
+  "authorisation_reconciliation": {
+    "authorised_action": "The operator was asked 'Do you authorise the irreversible Secure Boot v2 burn on Board A to complete H3-B?' and answered 'Yes, burn and run H3-B' on 2026-12-12.",
+    "automatic_transitions": [
+      "Secure Boot key digest enrolled in BLOCK_KEY0.",
+      "SECURE_BOOT_EN activated.",
+      "ENABLE_SECURITY_DOWNLOAD activated (Secure Download Mode).",
+      "Empty Secure Boot key slots 1 and 2 revoked.",
+      "JTAG permanently disabled."
+    ],
+    "covered_by_authorisation": true,
+    "decision_3b_note": "No Decision 3B campaign was executed. H3-B first-boot enrolment nevertheless caused the documented automatic eFuse transitions.",
+    "executed_decision_3b": false,
+    "individually_enumerated": false,
+    "procedural_deviation": "The authorisation covered the irreversible Secure Boot v2 burn as a class. The individual automatic first-boot transitions, including Secure Download Mode, key-slot revocation and JTAG disablement, were not separately enumerated in the authorisation text. Recorded as a procedural deviation; the device is not described as unchanged."
+  },
+  "board_disposition": {
+    "factory_backup_role": "Archival evidence only. It is not a recovery image: restoring it does not restore the former eFuse trust state, and an unsigned image will not boot with Secure Boot enabled.",
+    "firmware_update_capability": "UNAVAILABLE: the test signing key A was destroyed, so no new image can be signed for the enrolled digest.",
+    "flash_encryption": "NOT ENABLED",
+    "frozen": true,
+    "recommendation": "Do not attempt to return Board A to the provisioning candidate state.",
+    "recovery_attempted": false
+  },
+  "board_tag": "board-a",
+  "caveats": [
+    "Single-operator observation with no independent witness.",
+    "The eFuses were burned automatically on first boot rather than by an explicit operator burn command; the control boot was observed after enrolment.",
+    "The post-burn full eFuse summary is unreadable in Secure Download Mode; the after state is the ROM get_security_info output.",
+    "Board A can now only run images signed with key A, and key A has been destroyed by design, so future firmware updates are unavailable.",
+    "Flash encryption is not enabled: this demonstrates firmware authenticity and integrity, not flash confidentiality.",
+    "The published KCA-1 active and standby keys do not match the enrolled Board A digest and are not substitutes.",
+    "Gate 3 remains BLOCKED. This pack does not complete M4-I3."
+  ],
+  "chip": "ESP32-S3 (QFN56) revision v0.2",
+  "date": "2026-12-12",
+  "destruction": {
+    "destroyed_date": "2026-12-12",
+    "digests": [
+      "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "edde055901e045a30447dd74f1dc6ae0060e33b5eebf3e32f00f9d29bb2150a1"
+    ],
+    "method": "Overwrite each private key file over its full length with output from /dev/urandom, sync, then unlink the file.",
+    "no_copy_remains": true,
+    "operator": "maintainer",
+    "scope": "Repository working tree, git history, build-secure directory and $WORK/h3b-keys",
+    "verification": [
+      "No .pem file remains under $WORK.",
+      "No H3-B private key is tracked or present in git history; the only tracked .pem files are published public keys.",
+      "The build-secure directory contains no signing key file."
+    ],
+    "witness": "none - single-operator run, no independent witness"
+  },
+  "deviations": [
+    "The secure build enables CONFIG_SECURE_BOOT and CONFIG_SECURE_ENABLE_SECURE_ROM_DL_MODE. On the first boot of the signed image the ESP-IDF 5.4.4 bootloader burned the key digest, SECURE_BOOT_EN and ENABLE_SECURITY_DOWNLOAD automatically, before an explicit espefuse burn_key_digest could run. The planned enforce-off control boot therefore did not occur; the control boot was observed after enrolment and is recorded.",
+    "The prepared modified.bin flips one payload byte without recomputing the ESP image checksum, so the bootloader rejected it at the checksum before the signature check. A supplementary variant, modified-checksum-fixed.bin, flips the same payload byte and recomputes the checksum and simple hash while leaving the signature block untouched. It is the primary modified result and was rejected with 'image valid, signature bad'.",
+    "Secure Download Mode is now enabled, so espefuse summary and read_flash are blocked. The post-burn eFuse state is the ROM get_security_info output, not a full summary."
+  ],
+  "efuse": {
+    "after_observations": [
+      "BLOCK_KEY0 purpose is SECURE_BOOT_DIGEST0",
+      "Secure Boot: Enabled",
+      "Secure Boot Key1 is revoked",
+      "Secure Boot Key2 is revoked",
+      "Flash Encryption: Disabled",
+      "SPI_BOOT_CRYPT_CNT is 0x0",
+      "JTAG is permanently disabled"
+    ],
+    "after_sha256": "1dc4a8614ddc4c750c071aeae79b5d461cf164b7b838f6cf957e0fedfa535efd",
+    "after_source": "ROM get_security_info output captured after enrolment. A full espefuse summary is unreadable because enrolment enabled Secure Download Mode.",
+    "before_sha256": "1f6e0366c21287de40aab5dc2ee89dd13b58471037bbf15e9f4f2f27c8a8223c",
+    "before_source": "Full read-only espefuse summary captured while Secure Boot was disabled. The raw summary is withheld because it contains device-unique identifiers; only its SHA-256 is published."
+  },
+  "findings": [
+    "The control image signed with key A was accepted and the application ran with SECURE-BOOT enabled after enrolment.",
+    "A payload-modified image with a recomputed checksum and simple hash was rejected with 'image valid, signature bad', which is a signature-enforcement rejection.",
+    "An image signed with key B was rejected with 'Secure Boot V2 verification failed' because only the key A digest is enrolled.",
+    "An image with a corrupted signature-block magic was rejected as not V2 signed.",
+    "The prepared modified image was caught at the checksum before the signature check; that run is recorded as inconclusive for signature enforcement, not collapsed into the signature result."
+  ],
+  "flash": "16 MB",
+  "independent_witness": null,
+  "mac": "REDACTED",
+  "operator": "maintainer",
+  "schema": "m4-h3b-signature-evidence/v1",
+  "secure_boot": {
+    "enabled": true,
+    "enrolled_digest_sha256": "a6d6b7346a80114b42a8e6f88f666002b302f5230dea9029b139e62dc52ec7a2",
+    "enrolled_key_digest_hex": "500531073001357ed7aaf42fd827b7d04a5052d6660f4ce794da993eece4856c",
+    "key_a_digest_sha256": "a6d6b7346a80114b42a8e6f88f666002b302f5230dea9029b139e62dc52ec7a2",
+    "key_a_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+    "key_b_public_key_sha256": "edde055901e045a30447dd74f1dc6ae0060e33b5eebf3e32f00f9d29bb2150a1",
+    "key_block": "BLOCK_KEY0",
+    "key_purpose": "SECURE_BOOT_DIGEST0",
+    "scheme": "Secure Boot v2, RSA-3072, RSA-PSS"
+  },
+  "status": "COMPLETE_UNWITNESSED",
+  "variants": {
+    "control": {
+      "application_reached": true,
+      "boot_loop_observed": false,
+      "expected": "accept",
+      "image": "control.bin",
+      "image_sha256": "125f23f2a3a9c6d3e463eb5ae397ca42c6ba1d4121ccc35b1c0d3fe13d2425ea",
+      "reset_reason": "POWERON",
+      "rom_message": "Signature verified successfully!",
+      "rom_verdict": "accepted",
+      "signer_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "transcript": "transcripts/control.txt",
+      "transcript_sha256": "3006e7a2156ad27bccaa2dad05db6471f16e2df3b2108f39b11cd6febc0c0d1d",
+      "verdict": "match"
+    },
+    "invalid-block": {
+      "application_reached": false,
+      "boot_loop_observed": true,
+      "expected": "reject",
+      "image": "invalid-block.bin",
+      "image_sha256": "88ace26ae18c809d7b87a409315503348754480cdb22cc90bdb8880b38c553d5",
+      "reset_reason": "POWERON, then RTC_SW_SYS_RST reboot loop",
+      "rom_message": "No signature block magic byte found at signature sector (found 0x0 not 0xe7). Image not V2 signed?",
+      "rom_verdict": "rejected",
+      "signer_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "transcript": "transcripts/invalid-block.txt",
+      "transcript_sha256": "828960d51994189cd19b37cca0212f5ca9cabf8adfe4bd081ff2e9aba997f1cf",
+      "verdict": "match"
+    },
+    "modified": {
+      "application_reached": false,
+      "boot_loop_observed": true,
+      "expected": "reject",
+      "image": "modified-checksum-fixed.bin",
+      "image_sha256": "226771cf38341782972e98ef0e10997d089d18d42cb7b0b6ece5c9efd4e934e9",
+      "reset_reason": "POWERON, then RTC_SW_SYS_RST reboot loop",
+      "rom_message": "image valid, signature bad",
+      "rom_verdict": "rejected",
+      "signer_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "transcript": "transcripts/modified.txt",
+      "transcript_sha256": "d32872ef3adc9e0e645d3f7ff5bf1d52bc694292a3183c560c922c6387baf245",
+      "verdict": "match"
+    },
+    "wrong-key": {
+      "application_reached": false,
+      "boot_loop_observed": true,
+      "expected": "reject",
+      "image": "wrong-key.bin",
+      "image_sha256": "d986fed1705640e4b6a02d1123735c7ea5233386b1138b6c71c850031221037f",
+      "reset_reason": "POWERON, then RTC_SW_SYS_RST reboot loop",
+      "rom_message": "Secure Boot V2 verification failed.",
+      "rom_verdict": "rejected",
+      "signer_public_key_sha256": "edde055901e045a30447dd74f1dc6ae0060e33b5eebf3e32f00f9d29bb2150a1",
+      "transcript": "transcripts/wrong-key.txt",
+      "transcript_sha256": "358111aa800b27728465b07236b862ccb82bc8ffd0853b10a3739c2b7c44e0b7",
+      "verdict": "match"
+    }
+  },
+  "variants_supplementary": {
+    "control-first": {
+      "application_reached": true,
+      "image": "control.bin",
+      "image_sha256": "125f23f2a3a9c6d3e463eb5ae397ca42c6ba1d4121ccc35b1c0d3fe13d2425ea",
+      "reset_reason": "POWERON",
+      "rom_message": "Signature verified successfully!",
+      "rom_verdict": "accepted",
+      "signer_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "transcript": "transcripts/control-first.txt",
+      "transcript_sha256": "3006e7a2156ad27bccaa2dad05db6471f16e2df3b2108f39b11cd6febc0c0d1d",
+      "verdict": "match"
+    },
+    "modified-checksum-broken": {
+      "application_reached": false,
+      "image": "modified.bin",
+      "image_sha256": "6fedaf2c9423c2a703a1a24f75003a24aa52deffd62f69750d5c389f977f6032",
+      "note": "The prepared modified image was rejected at the XOR checksum before the signature check, so it does not by itself demonstrate signature enforcement. The primary modified variant above recomputes the checksum and simple hash and leaves the signature block untouched.",
+      "reset_reason": "POWERON, then RTC_SW_SYS_RST reboot loop",
+      "rom_message": "Checksum failed. Calculated 0xb5 read 0xb4",
+      "rom_verdict": "rejected",
+      "signature_check_reached": false,
+      "signer_public_key_sha256": "7f2613123fcc92dd285f799d0b363d926dea3d8f699ffcd4e39e91008bab586f",
+      "transcript": "transcripts/modified-checksum-broken.txt",
+      "transcript_sha256": "9be2ebe7e38077df40f8f18957fbf5122546228ebb374a315f8442467abdeff0",
+      "verdict": "inconclusive"
+    }
+  },
+  "witness_note": "No independent witness was present. This is a single-operator record, not an independent attestation."
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "m4-h6-efuse-observation/v1",
+  "target": "board-a",
+  "date": "2026-12-12",
+  "profile": "qualification-pilot",
+  "source": "get_security_info plus the Board A disposition record",
+  "completeness": "partial",
+  "secure_boot": {
+    "enabled": true,
+    "key0_purpose": 9,
+    "key0_readable": null,
+    "key4_purpose": 0,
+    "key4_readable": null,
+    "slot1_revoked": true,
+    "slot2_revoked": true
+  },
+  "flash_encryption": {
+    "enabled": false,
+    "spi_boot_crypt_cnt": 0,
+    "key1_purpose": 0,
+    "key1_read_protected": null,
+    "key1_write_protected": null,
+    "encrypted_partitions": []
+  },
+  "key3": {
+    "purpose": 0,
+    "blank": true,
+    "read_protected": null,
+    "write_protected": null
+  },
+  "key5": {
+    "purpose": 0,
+    "purpose_write_protected": null,
+    "read_protected": null,
+    "write_protected": null
+  },
+  "rd_dis": {
+    "block_key0": null,
+    "block_key1": null,
+    "block_key2": null,
+    "block_key3": null,
+    "block_key4": null,
+    "block_key5": null,
+    "block_sys_data2": null
+  },
+  "wr_dis": {
+    "rd_dis": null,
+    "block_key0": null,
+    "block_key1": null,
+    "block_key2": null,
+    "block_key3": null,
+    "block_key4": null,
+    "block_key5": null,
+    "key_purpose_0": null,
+    "key_purpose_1": null,
+    "key_purpose_2": null,
+    "key_purpose_3": null,
+    "key_purpose_4": null,
+    "key_purpose_5": null,
+    "spi_boot_crypt_cnt": null,
+    "secure_boot_en": null,
+    "dis_download_mode": null,
+    "dis_usb_otg_download_mode": null,
+    "block_usr_data": null
+  },
+  "jtag": "permanently_disabled",
+  "download": "secure_download_mode",
+  "secure_version": null,
+  "boot": {
+    "encrypted_app_booted": false,
+    "plaintext_app_rejected": false
+  },
+  "note": "Secure Download Mode blocks the full eFuse summary. RD_DIS, WR_DIS and SECURE_VERSION are not observable, so this capture cannot prove protection closure. It is the negative fixture."
+}

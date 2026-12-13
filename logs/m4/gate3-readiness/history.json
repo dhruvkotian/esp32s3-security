@@ -1,0 +1,17 @@
+{
+  "schema": "m4-gate3-history-fixture/v1",
+  "synthetic": true,
+  "note": "Synthetic migration fixture. The security repository is a squashed public import and does not carry the restricted branch history. These commit facts reproduce the readiness checker's three history assertions. They are not hardware evidence and do not assert that the restricted history is present.",
+  "tag": {
+    "name": "m4-design-baseline-v1",
+    "sha": "d98aaa5c935afee98a5bbd712673bf458e6d2c05"
+  },
+  "commits": {
+    "15fe14897aea16fc4229bae95dcf96d314ef995d": {
+      "ancestor": true
+    },
+    "99a1542": {
+      "ancestor": true
+    }
+  }
+}
