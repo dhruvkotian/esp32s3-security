@@ -31,7 +31,7 @@ BUILD := build
         check-m4-gate3-matrix check-m4-gate3-testkeys \
         check-provider-abi check-provider-exclusion \
         check-provider-model-key check-sha256-vendor check-legacy-ds \
-        check-migration-map
+        check-migration-map check-doc-links
 
 all:
 	@printf 'No default target. Run a named gate, for example:\n'
@@ -60,6 +60,11 @@ check-legacy-ds:
 
 check-migration-map:
 	python3 ../tools/verify_migration_map.py
+
+# Relative Markdown links. The five revision-1 references in the pinned design
+# record are allowlisted explicitly; the check fails if an entry goes stale.
+check-doc-links:
+	python3 ../tools/check_doc_links.py
 
 clean:
 	rm -rf $(BUILD) build/security_gate2 build/m4_gate2 build/fresh

@@ -160,3 +160,5 @@ in `THIRD_PARTY_NOTICES.md`.
 branch and commit, source SHA-256, destination path and SHA-256,
 classification, transformation and status. `docs/MIGRATION-POLICY.md` records
 the import, exclusion, redaction and exposure rules that were applied.
+`make check-doc-links` verifies that every relative link in a tracked document
+resolves in this repository.

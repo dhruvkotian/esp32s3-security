@@ -97,6 +97,9 @@ runtime repository. The pin keeps the frozen design record from drifting; the
 link form is a known split artifact recorded here rather than patched into a
 pinned document.
 
+`tools/check_doc_links.py` enforces this rule. It allows exactly those five
+pinned pairs and fails if an allowlist entry no longer matches a link.
+
 ## Exclusions
 
 135 rows are excluded: 126 restricted and 9 generated. The excluded set covers:

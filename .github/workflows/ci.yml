@@ -246,3 +246,6 @@ jobs:
 
       - name: Import map destination digests
         run: python3 tools/verify_migration_map.py
+
+      - name: Relative documentation links
+        run: python3 tools/check_doc_links.py

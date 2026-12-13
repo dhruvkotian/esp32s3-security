@@ -28,7 +28,7 @@ are the audit anchor; the object database is not part of this repository.
 - Imported allowlisted paths: 279
 - Imported allowlisted paths, edited after staging: 40
 - Imported review items, rewritten against synthetic fixtures or fresh keys: 8
-- Authored files: 42
+- Authored files: 43
 - Allowlisted paths dropped after staging: 1
 - Excluded paths from the approved exclusion set: 135
 
@@ -110,7 +110,7 @@ are the audit anchor; the object database is not part of this repository.
 | 61 | `logs/m4/target-baseline/2026-12-12-board-a/README.md` | `21c0f67ea345d851181c3c205579bab36ac34ef7` | `c8e2b3f804c1672d66820bc3069c9770107d4499a69820dab63039da0d2f1b78` | `logs/m4/target-baseline/2026-12-12-board-a/README.md` | `c8e2b3f804c1672d66820bc3069c9770107d4499a69820dab63039da0d2f1b78` | public_sanitised_evidence | published-on-origin-b41d505 | redact_host_paths | imported |
 | 62 | `logs/m4/target-baseline/2026-12-12-board-a/baseline.json` | `c79f093ef049fcb207bac151f744c4f28a2fecd7` | `cfa0a7a16e6b50e1105531167470f1bc05167987e03957b3a2b8401af6f53774` | `logs/m4/target-baseline/2026-12-12-board-a/baseline.json` | `cfa0a7a16e6b50e1105531167470f1bc05167987e03957b3a2b8401af6f53774` | public_sanitised_evidence | published-on-origin-b41d505 | redact_host_paths | imported |
 | 63 | `logs/m4/unwrap-port/build-check.json` | `19f3d928a63ba8a911aea98cfdeb42d84f25b132` | `01a4b20b22fc06c43df4f5c62d5f74c3897f41c1240a414a46507a867a30958c` | `logs/m4/unwrap-port/build-check.json` | `01a4b20b22fc06c43df4f5c62d5f74c3897f41c1240a414a46507a867a30958c` | public_sanitised_evidence | published-on-origin-b41d505 | redact_host_paths | imported |
-| 64 | `.github/workflows/ci.yml` | `f51036895ad00f0e02f5aa41121b59fd39c9d0e1` | `cb5bfff2b3add2404ddc04fd2fe8019bbdebc1148ad34504b819dae35ba697c6` | `.github/workflows/ci.yml` | `2242614c3e4bfc6fc866af0515a656c1b9da8ab2c992a858af6c2965eaa5bf12` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
+| 64 | `.github/workflows/ci.yml` | `f51036895ad00f0e02f5aa41121b59fd39c9d0e1` | `cb5bfff2b3add2404ddc04fd2fe8019bbdebc1148ad34504b819dae35ba697c6` | `.github/workflows/ci.yml` | `c2dad01731f54b29e45dcec1179970de3248ed9f4e0db536e7e9e708ccf88de1` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
 | 65 | `.gitignore` | `13b5ec8ff0ddba16bf7c58a053f37f190a9469c3` | `7d29423511c9c89faa89667bffe9cae485b9b2432582ce30410502f0f9b4ea49` | `.gitignore` | `36c1eab2d9d56863c9e9cf68a83955aa8a05d8307debbefafb4b37a8e0fd29a3` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
 | 66 | `components/m4_dsign_qual/CMakeLists.txt` | `a16d15cf33bdda456519311a646f4b2039dc6cce` | `ccb43186261dca9f5081b55355ac5be2ee929c8b49aff878ff6232413fa665e2` | `components/m4_dsign_qual/CMakeLists.txt` | `ccb43186261dca9f5081b55355ac5be2ee929c8b49aff878ff6232413fa665e2` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 67 | `components/m4_dsign_qual/README.md` | `fd07f26ceec832f3f9526290be9bedebd813be1f` | `a8606745563df34e502c11f0d62bb9404e77ef8b15d6f25ab271e7803a08d852` | `components/m4_dsign_qual/README.md` | `a8606745563df34e502c11f0d62bb9404e77ef8b15d6f25ab271e7803a08d852` | security_migrated | published-on-origin-b41d505 | none | imported |
@@ -201,7 +201,7 @@ are the audit anchor; the object database is not part of this repository.
 | 152 | `examples/m4_preflight/main/main.c` | `9fcf71f538e010d04c650c163c0512d0c394f29a` | `6abb520ea78f8121cebd02258bd89358d6438bb38829ca956f295d472a0de631` | `examples/m4_preflight/main/main.c` | `6abb520ea78f8121cebd02258bd89358d6438bb38829ca956f295d472a0de631` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 153 | `examples/m4_preflight/main/manifest/factory.manifest` | `73f53d813152ac0aeccefcaadf012244061c6d0a` | `823182213c7e212380749890c8f31121ee0fdf7f1405b06ffcca7ee3eecee1c9` | `examples/m4_preflight/main/manifest/factory.manifest` | `823182213c7e212380749890c8f31121ee0fdf7f1405b06ffcca7ee3eecee1c9` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 154 | `examples/m4_preflight/sdkconfig.defaults` | `d1f94d620f79d5384a5bbececdddbbebe6b43b96` | `4ec6737ad2e625aa6716956608efe50acbd173305eba062b6c9485d5f25e37dd` | `examples/m4_preflight/sdkconfig.defaults` | `4ec6737ad2e625aa6716956608efe50acbd173305eba062b6c9485d5f25e37dd` | security_migrated | published-on-origin-b41d505 | none | imported |
-| 155 | `host/Makefile` | `50b2738556d2f54ae359cf6d6a89911ea9931517` | `6c2b31c328192ebd9ca23a6ac7944c6ee0e0424e85cf83e0a1bea54497c7d93d` | `host/Makefile` | `d59bf275096b9ad389eb3d09717096b56aabbec06b5f1a72d42615b6618a4d81` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
+| 155 | `host/Makefile` | `50b2738556d2f54ae359cf6d6a89911ea9931517` | `6c2b31c328192ebd9ca23a6ac7944c6ee0e0424e85cf83e0a1bea54497c7d93d` | `host/Makefile` | `1517bb1a63b87f11893a020c4041a406a4f48a56092a7a27bbbca349d6bd6a10` | security_migrated | published-on-origin-b41d505 | new_file+phase1-edit | imported-edited |
 | 156 | `host/check_m4_decommission.sh` | `b6fa46c884dd029800b796abd5780dd09a2dbb42` | `75e26e2deb2d2426e274c43bd31ced3b6070892fa449085a50789f11668b02f9` | `host/check_m4_decommission.sh` | `75e26e2deb2d2426e274c43bd31ced3b6070892fa449085a50789f11668b02f9` | security_migrated | published-on-origin-b41d505 | none | imported |
 | 157 | `host/check_m4_ds_e2e.sh` | `2fb91cc79b6e0f81015223f82a81c0b0e15f1988` | `a3df03591c7bfb33e35187650e72a488df8a85ecb060a26438671a77cb9c27b0` | `host/check_m4_ds_e2e.sh` | `a3df03591c7bfb33e35187650e72a488df8a85ecb060a26438671a77cb9c27b0` | security_migrated | local-branch-only-not-on-github | none | imported |
 | 158 | `host/check_m4_dsign.sh` | `13d5dbf6b747ea59b453f0c36ec767f729c49401` | `241b6732ba1bbab2052feb90da154b966ebc9817ddf4c9321b0dd33a3e9b8295` | `host/check_m4_dsign.sh` | `04fabc960cd270f3f9dca4e834c313da0ee8675cf7f6979a1676ac3189afb339` | security_migrated | published-on-origin-b41d505 | none+phase1-edit | imported-edited |
@@ -401,9 +401,9 @@ The remaining review items are excluded, not imported:
 | # | Destination path | SHA-256 | Purpose |
 | ---: | --- | --- | --- |
 | 1 | `LICENSE` | `3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986` | GPL-3.0-only licence text |
-| 2 | `README.md` | `2fd4d87052b7efa2168ecb5e8b249652f7e0f60433a2399457f26b5294568a3d` | repository overview, scope, gates and status |
+| 2 | `README.md` | `b3c847e64c37caf037197affc21964effc469fa714f8b4e8e2c578609fe1aa57` | repository overview, scope, gates and status |
 | 3 | `THIRD_PARTY_NOTICES.md` | `48bc0ac8a584801868e43f2a961fb546c43b6af688dbdd70fc6015b216fa4b20` | third-party notices and build-time dependencies |
-| 4 | `docs/MIGRATION-POLICY.md` | `e1d9876d7c73b7938651d47057b0a9c1ad6651f892a6e8fe4de726c78e4ff9d0` | import, exclusion, redaction and exposure policy |
+| 4 | `docs/MIGRATION-POLICY.md` | `babb56e56e9f8a3a758844bf55cfacb74a9619d359ef8603af91dc8cd416110d` | import, exclusion, redaction and exposure policy |
 | 5 | `docs/PROVIDER-CONTRACT.md` | `4dc312057d7e58897af836b1ca77202ed7ecf56198dfb208f9e7b580b3ba5609` | provider ABI, ownership and model_key lifetime contract |
 | 6 | `docs/SHA256-VENDOR.md` | `0a286a25808cc944c76d0698f60be6be20552321819a47f53cca04ea094a6f21` | SHA-256 vendor provenance and verification |
 | 7 | `host/check_provider_abi.sh` | `de2309df274a5d980d3db88b0118bd9462c8d664ab7d02e7ec71fc12d21b46f2` | provider ABI, selector and duplicate-symbol gate |
@@ -438,10 +438,11 @@ The remaining review items are excluded, not imported:
 | 36 | `third_party/sha256/NIST-VECTORS.txt` | `30fd81c4888576371bf1808a0ad1f49ae8527ee58c923bb70c06d421bfc3e564` | SHA-256 known-answer vectors |
 | 37 | `third_party/sha256/PROVENANCE.md` | `3a826d8939e292e74e05722257eec69f0bae6b727ffa995f1439f46df1eee7b0` | vendored SHA-256 provenance |
 | 38 | `third_party/sha256/SHA256SUMS` | `0a01441490b7038a1bf61d79ee07a2324c180eee255a24a4886099b9c0f30e51` | vendored SHA-256 digests |
-| 39 | `tools/m4_ds_params_fresh.py` | `15cbab8bdccc4e934473d98d5070e9e9612ceffb273e4aba46e6b471dcf300db` | fresh DS key and vector generator |
-| 40 | `tools/security_gate2_check.py` | `b696d2cb36753780e20bf324c3c85c8086517836b94f23684af4e48edb87733f` | security Gate 2 record verifier and tamper selftest |
-| 41 | `tools/security_gate2_runner.py` | `75362616ae43aae2c87e65c43efab2b87c3a02c84c59b361786d2c162e5cf3a3` | security Gate 2 runner wrapper |
-| 42 | `tools/verify_migration_map.py` | `745f51242155e25af4e573273b58303f69cb9e286065b322b3320a00a31929d1` | authored for the migration |
+| 39 | `tools/check_doc_links.py` | `a809a025af7919db2500161c5ef89da69738182c2cf55850ac8317f4095f9f8d` | relative Markdown link target check |
+| 40 | `tools/m4_ds_params_fresh.py` | `15cbab8bdccc4e934473d98d5070e9e9612ceffb273e4aba46e6b471dcf300db` | fresh DS key and vector generator |
+| 41 | `tools/security_gate2_check.py` | `b696d2cb36753780e20bf324c3c85c8086517836b94f23684af4e48edb87733f` | security Gate 2 record verifier and tamper selftest |
+| 42 | `tools/security_gate2_runner.py` | `75362616ae43aae2c87e65c43efab2b87c3a02c84c59b361786d2c162e5cf3a3` | security Gate 2 runner wrapper |
+| 43 | `tools/verify_migration_map.py` | `745f51242155e25af4e573273b58303f69cb9e286065b322b3320a00a31929d1` | authored for the migration |
 
 ## Dropped allowlisted paths
 
