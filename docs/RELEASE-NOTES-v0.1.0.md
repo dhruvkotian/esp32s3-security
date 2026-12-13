@@ -1,8 +1,12 @@
 # Release notes: 0.1.0
 
-Status: release candidate prepared, not tagged. This file describes what the
-first release would contain and what it explicitly does not claim. No tag or
-GitHub release is created by preparing these notes.
+Published: v0.1.0
+Release commit: 0fb2b39f43b8f011f247404a4e14fc56dff0969d
+Release type: Initial public release
+Status: Published on GitHub.
+
+This file describes what the first release contains and what it explicitly
+does not claim.
 
 ## What this release is
 
